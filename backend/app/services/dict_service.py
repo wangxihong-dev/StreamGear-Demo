@@ -46,9 +46,8 @@ def get_or_create_type(db: Session, type_name: str, created_by_name: str) -> Ass
         created_by_name=created_by_name,
         enabled=1,
     )
-    dict_repo.add(db, item)
     try:
-        db.flush()
+        dict_repo.add(db, item)
     except IntegrityError:
         # 并发同名插入：回滚保存点/取既有项
         db.rollback()

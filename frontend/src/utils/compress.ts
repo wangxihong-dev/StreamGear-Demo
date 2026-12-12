@@ -8,6 +8,10 @@ import Compressor from 'compressorjs'
  * 压缩失败时回退为原图，保证现场不被压缩错误卡住。
  */
 export function compressImage(file: File | Blob): Promise<File> {
+  return preparePhoto(file, false)
+}
+
+export function preparePhoto(file: File | Blob, highDefinition = false): Promise<File> {
   return new Promise((resolve) => {
     // 非图片（理论上不会发生）直接返回
     if (file instanceof File && file.type && !file.type.startsWith('image/')) {
@@ -16,8 +20,9 @@ export function compressImage(file: File | Blob): Promise<File> {
     }
     // eslint-disable-next-line no-new
     new Compressor(file, {
-      quality: 0.8,
-      maxWidth: 1600,
+      quality: highDefinition ? 0.93 : 0.8,
+      maxWidth: highDefinition ? 4096 : 1600,
+      maxHeight: highDefinition ? 4096 : undefined,
       mimeType: 'image/jpeg',
       // 兜底：压缩异常时退回原图，避免白屏/卡死
       error: () => {

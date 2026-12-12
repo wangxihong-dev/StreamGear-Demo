@@ -34,6 +34,8 @@ def load_image(data: bytes) -> Image.Image:
     损坏图片由 Pillow 抛异常（UnidentifiedImageError），由上层统一转 4000/4150。
     """
     img = Image.open(io.BytesIO(data))
+    if img.width * img.height > 32_000_000:
+        raise ValueError("照片像素过大")
     # 按 EXIF Orientation 校正（某些手机写 3/6/8），无 EXIF 时原样返回
     img = ImageOps.exif_transpose(img)
     if img.mode != "RGB":

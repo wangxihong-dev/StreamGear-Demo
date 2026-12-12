@@ -42,7 +42,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { compressImage } from '../../utils/compress'
+import { preparePhoto } from '../../utils/compress'
 
 /** 选中的图片（已压缩）。compressing 表示正在本地压缩，父层可据此显示“处理中”。 */
 const emit = defineEmits<{
@@ -50,8 +50,8 @@ const emit = defineEmits<{
   (e: 'compressing', value: boolean): void
 }>()
 
-withDefaults(
-  defineProps<{ disabled?: boolean; cameraLabel?: string; albumLabel?: string }>(),
+const props = withDefaults(
+  defineProps<{ highDefinition?: boolean; disabled?: boolean; cameraLabel?: string; albumLabel?: string }>(),
   { disabled: false, cameraLabel: '📷 拍标签', albumLabel: '🖼️ 从相册选择' },
 )
 
@@ -77,7 +77,8 @@ async function onChange(ev: Event) {
   compressing.value = true
   emit('compressing', true)
   try {
-    const file = await compressImage(raw)
+    const file = props.highDefinition && /^(image\/jpeg|image\/png)$/.test(raw.type) && raw.size <= 12 * 1024 * 1024
+      ? raw : await preparePhoto(raw, props.highDefinition)
     emit('select', file)
   } finally {
     compressing.value = false

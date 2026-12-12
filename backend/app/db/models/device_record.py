@@ -45,6 +45,7 @@ class DeviceRecord(Base):
         },
     )
 
+    submission_key: Mapped[Optional[str]] = mapped_column(String(64), unique=True, nullable=True)
     record_id: Mapped[int] = pk_column()
     batch_id: Mapped[int] = mapped_column(
         BIGINT(unsigned=True),

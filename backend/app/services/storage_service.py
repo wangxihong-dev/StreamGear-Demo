@@ -70,12 +70,16 @@ def _date_dir(batch_date: date) -> str:
     return batch_date.strftime("%Y%m%d")
 
 
-def save_temp(data: bytes) -> Tuple[Path, Image.Image, str]:
+def save_temp(data: bytes, quality: int = imgutil.JPEG_QUALITY) -> Tuple[Path, Image.Image, str]:
     """接收字节 → 归一化 JPEG → 写临时文件，返回 (临时路径, 校正后图像, uuid)。"""
     file_uuid = uuid.uuid4().hex
     path = tmp_dir() / f"{file_uuid}.jpg"
     image = imgutil.load_image(data)
-    path.write_bytes(imgutil.encode_jpeg(image))
+    try:
+        path.write_bytes(imgutil.encode_jpeg(image, quality))
+    except OSError:
+        cleanup_temp(path)
+        raise
     return path, image, file_uuid
 
 

@@ -22,7 +22,7 @@ export function uploadRecognition(params: UploadBase): Promise<UploadResult> {
   if (params.batch_id !== undefined && params.batch_id !== null) {
     form.append('batch_id', String(params.batch_id))
   }
-  return upload<UploadResult>('/api/v1/recognition/upload', form)
+  return upload<UploadResult>('/api/v1/recognition/upload', form, { timeout: 155000 })
 }
 
 /** 8.2 橙分支手动输入编号建记录 */
@@ -62,6 +62,7 @@ export function createNoCodeRecord(
     sku?: string
     is_damaged?: boolean
     damage_desc?: string
+    request_id: string
     damage_files?: Array<File | Blob>
   },
 ): Promise<DeviceRecord> {
@@ -73,6 +74,7 @@ export function createNoCodeRecord(
   if (params.batch_id !== undefined && params.batch_id !== null) {
     form.append('batch_id', String(params.batch_id))
   }
+  form.append('request_id', params.request_id)
   form.append('asset_type', params.asset_type)
   form.append('asset_name', params.asset_name)
   if (params.brand) form.append('brand', params.brand)

@@ -7,6 +7,10 @@
       @click-left="onBack"
     />
 
+    <div v-if="downloadUrl" class="sg-card">
+      <a :href="downloadUrl" download>保存本房间盘点表（Excel）</a>
+      <p class="sg-muted">浏览器打开预览后，可点分享并选择「存储到文件」。</p>
+    </div>
     <div v-if="loading" class="sg-empty">
       <van-loading size="24px">加载群消息…</van-loading>
     </div>
@@ -139,6 +143,12 @@ interface EditableMessage extends MessageItem {
 const route = useRoute()
 const router = useRouter()
 const identity = useIdentityStore()
+const downloadUrl = computed(() => {
+  const room = Number(route.query.room_id)
+  const batch = Number(route.query.submitted_batch)
+  return Number.isSafeInteger(room) && room > 0 && Number.isSafeInteger(batch) && batch > 0
+    ? `/api/v1/rooms/${room}/exports/${batch}` : ''
+})
 
 const loading = ref(true)
 const items = ref<EditableMessage[]>([])
@@ -175,6 +185,7 @@ function parseRoomIds(): number[] {
 }
 
 function batchId(): number | undefined {
+  if (route.query.submitted_batch) return Number(route.query.submitted_batch)
   if (identity.role === 'store_manager') return undefined
   const q = route.query.batch_id
   if (q !== undefined && q !== null && q !== '') return Number(q)

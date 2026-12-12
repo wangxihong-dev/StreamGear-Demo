@@ -28,7 +28,8 @@ from app.services import (
     permission_service,
     storage_service,
 )
-from app.repositories import batch_repo, claim_repo, record_repo, room_repo
+from app.services.host_photo_service import photo_to_dict
+from app.repositories import host_photo_repo, batch_repo, claim_repo, record_repo, room_repo
 from app.services.serializers import record_to_dict, rel_from_photo_url
 
 
@@ -139,6 +140,7 @@ def room_records(
         "duplicate_count": stats["duplicate_count"],
         "recheck_count": stats["recheck_count"],
         "submitted_at": submitted_at.strftime("%Y-%m-%d %H:%M:%S") if submitted_at else None,
+        "host_photos": [photo_to_dict(p) for p in host_photo_repo.list_for_export(db, batch_id, [room_id])],
         "items": [record_to_dict(r, room.room_name) for r in records],
     }
 

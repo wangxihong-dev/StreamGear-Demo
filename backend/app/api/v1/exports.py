@@ -58,6 +58,7 @@ def export_duplicate(batch_id: int = Query(...), db=Depends(get_db)):
 
 
 @router.get("/damage")
-def export_damage(batch_id: int = Query(...), db=Depends(get_db)):
-    content, filename, media = export_service.export_damage(db, batch_id)
+def export_damage(batch_id: int = Query(...), room_ids: Optional[str] = None,
+                  room_type: Optional[str] = None, floor: Optional[int] = None, db=Depends(get_db)):
+    content, filename, media = export_service.export_damage(db, batch_id, _parse_room_ids(room_ids), room_type, floor)
     return _file_response(content, filename, media)

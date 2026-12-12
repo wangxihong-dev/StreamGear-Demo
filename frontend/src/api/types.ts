@@ -294,6 +294,7 @@ export interface HardBlockData {
 
 /** 8.5 本房间记录列表 */
 export interface RoomRecordsData {
+  host_photos?: HostPhoto[]
   room_id: number
   batch_id: number | null
   room_name: string
@@ -353,6 +354,7 @@ export interface PreviewResult {
 
 /** 9.3 提交响应 */
 export interface SubmitResult {
+  export_path?: string
   room_id: number
   submitted_at: string
   recheck_count: number

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from collections import Counter
 from dataclasses import dataclass, field
-from typing import Optional
+from typing import Iterator, Optional
 
 import cv2
 import numpy as np
@@ -140,21 +140,19 @@ def _candidate_crops(image: Image.Image, angle: int) -> list[_Variant]:
     return variants
 
 
-def _preprocessed_variants(image: Image.Image) -> list[_Variant]:
+def _preprocessed_variants(image: Image.Image) -> Iterator[_Variant]:
     # ZXing 自身已覆盖 180° 与反色；只补充真正改变输入的 0/90° 灰度、
     # 放大、二值化和最佳条码 ROI，避免近重复变体拖慢失败回退。
-    variants: list[_Variant] = []
     for angle in (0, 90):
         rotated = imgutil.rotate_image(image, angle)
         gray = ImageOps.autocontrast(rotated.convert("L"))
-        variants.append(_Variant(f"zxing_gray_{angle}", angle, gray))
+        yield _Variant(f"zxing_gray_{angle}", angle, gray)
         enlarged = gray.resize((gray.width * 2, gray.height * 2), Image.Resampling.BICUBIC)
-        variants.append(_Variant(f"zxing_gray_{angle}_x2", angle, enlarged, scale=2.0))
+        yield _Variant(f"zxing_gray_{angle}_x2", angle, enlarged, scale=2.0)
         arr = np.asarray(gray)
         _, otsu = cv2.threshold(arr, 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)
-        variants.append(_Variant(f"zxing_otsu_{angle}", angle, Image.fromarray(otsu)))
-        variants.extend(_candidate_crops(rotated, angle)[:2])
-    return variants
+        yield _Variant(f"zxing_otsu_{angle}", angle, Image.fromarray(otsu))
+        yield from _candidate_crops(rotated, angle)[:2]
 
 
 def _legacy_pyzbar(image: Image.Image) -> list[BarcodeHit]:
@@ -182,7 +180,9 @@ def scan_barcode(image: Image.Image, include_legacy: bool = True) -> BarcodeScan
     valid = [hit for hit in original_results if hit.valid]
     if valid:
         hit = valid[0]
-        return BarcodeScan("green", hit.data, hit, 1, [hit.data], [hit.method])
+        values = sorted({item.data for item in valid})
+        branch = "green" if len(values) == 1 else "yellow"
+        return BarcodeScan(branch, hit.data, hit, 1, values, [hit.method])
 
     hits: list[BarcodeHit] = []
     methods = [item.name for item in [original]]

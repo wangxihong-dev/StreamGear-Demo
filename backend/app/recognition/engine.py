@@ -32,16 +32,34 @@ from app.recognition.ocr import OcrEngine, OcrLine
 logger = logging.getLogger(__name__)
 
 
+class _PinnedLane:
+    """Paddle predictor construction and every inference share one OS thread."""
+
+    def __init__(self, settings, index):
+        self.worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix=f"paddle-{index}")
+        self.model = self.worker.submit(
+            OcrEngine, settings.ocr_model_path, det_limit_side_len=settings.OCR_DET_LIMIT_SIDE_LEN
+        ).result()
+        self.crop_confirm_supported = self.model.crop_confirm_supported
+
+    def run(self, image):
+        return self.worker.submit(self.model.run, image).result()
+
+    def recognize_crop(self, image):
+        return self.worker.submit(self.model.recognize_crop, image).result()
+
+
 class RecognitionEngine:
     """识别引擎单例（本类不直接实例化，使用模块级 ``get_engine``）。"""
 
     def __init__(self) -> None:
         self._settings = get_settings()
         self._concurrency = self._settings.OCR_CONCURRENCY
+        self._thread_state = threading.local()
         self._qr_detector: Optional[cv2.QRCodeDetector] = None
         # 信号量限制 OCR 阶段总并发；车道池提供等量的独立 PaddleOCR 实例
         self._semaphore = threading.BoundedSemaphore(self._concurrency)
-        self._lane_pool: "queue.Queue[OcrEngine]" = queue.Queue(maxsize=self._concurrency)
+        self._lane_pool: "queue.Queue[_PinnedLane]" = queue.Queue(maxsize=self._concurrency)
         self._executor = ThreadPoolExecutor(
             max_workers=self._concurrency, thread_name_prefix="ocr-lane"
         )
@@ -65,13 +83,9 @@ class RecognitionEngine:
             )
             for lane in range(self._concurrency):
                 logger.info("加载 OCR 车道 %d/%d", lane + 1, self._concurrency)
-                self._lane_pool.put(
-                    OcrEngine(
-                        self._settings.ocr_model_path,
-                        det_limit_side_len=self._settings.OCR_DET_LIMIT_SIDE_LEN,
-                    )
-                )
+                self._lane_pool.put(_PinnedLane(self._settings, lane))
             self._qr_detector = cv2.QRCodeDetector()
+            self._crop_supported = all(lane.crop_confirm_supported for lane in self._lane_pool.queue)
             self._warmup()
             self._ready.set()
             logger.info("识别引擎预热完成，可以接收识别请求")
@@ -100,7 +114,7 @@ class RecognitionEngine:
         # 二维码解码器实例化预热
         self._qr_detector.detectAndDecode(arr)
 
-    def _drain_lanes(self) -> List[OcrEngine]:
+    def _drain_lanes(self) -> List[_PinnedLane]:
         """取出全部车道实例（仅初始化/预热场景使用）。"""
         lanes = []
         while not self._lane_pool.empty():
@@ -115,7 +129,9 @@ class RecognitionEngine:
     def qr_detector(self) -> cv2.QRCodeDetector:
         if self._qr_detector is None:
             raise RuntimeError("二维码检测器尚未初始化")
-        return self._qr_detector
+        if not hasattr(self._thread_state, "qr_detector"):
+            self._thread_state.qr_detector = cv2.QRCodeDetector()
+        return self._thread_state.qr_detector
 
     def require_ready(self) -> None:
         """上传接口前置校验：未就绪直接 5030。"""
@@ -125,7 +141,7 @@ class RecognitionEngine:
             raise BusinessError(CODE_ENGINE_WARMING, "识别服务启动中，请稍候重试")
 
     @staticmethod
-    def _run_on_lane(lane: OcrEngine, arr: np.ndarray) -> List[OcrLine]:
+    def _run_on_lane(lane: _PinnedLane, arr: np.ndarray) -> List[OcrLine]:
         return lane.run(arr)
 
     def run_ocr(self, arr: np.ndarray) -> List[OcrLine]:
@@ -155,12 +171,7 @@ class RecognitionEngine:
     @property
     def crop_confirm_supported(self) -> bool:
         """所有车道构造方式一致，取任一车道的裁剪复核能力。"""
-        try:
-            lane = self._lane_pool.get_nowait()
-            self._lane_pool.put(lane)
-            return lane.crop_confirm_supported
-        except queue.Empty:
-            return False
+        return self._crop_supported
 
     def run_crop_confirm(self, crop: np.ndarray) -> tuple[str, float]:
         """对编号行裁剪图做方向确认（角度分类 + 单行识别，受信号量限制）。"""
@@ -181,22 +192,8 @@ class RecognitionEngine:
         n = len(arrs)
         if n > self._concurrency:
             raise ValueError(f"单次 OCR 并发数 {n} 超过车道数 {self._concurrency}")
-        for _ in range(n):
-            self._semaphore.acquire()
-        lanes: List[OcrEngine] = []
-        try:
-            for _ in range(n):
-                lanes.append(self._lane_pool.get())
-            futures = [
-                self._executor.submit(self._run_on_lane, lane, arrs[i])
-                for i, lane in enumerate(lanes)
-            ]
-            return [fut.result() for fut in futures]
-        finally:
-            for lane in lanes:
-                self._lane_pool.put(lane)
-            for _ in range(n):
-                self._semaphore.release()
+        futures = [self._executor.submit(self.run_ocr, arr) for arr in arrs]
+        return [future.result() for future in futures]
 
 
 _engine: Optional[RecognitionEngine] = None

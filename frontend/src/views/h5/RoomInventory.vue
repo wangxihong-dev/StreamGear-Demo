@@ -38,11 +38,13 @@
 
     <div ref="listAnchor" class="inv__scroll">
       <HostPhotoPanel
+        :saved="stats.host_photos"
+        @busy="hostBusy = $event"
         :room-id="roomId"
         :batch-id="batchId"
         :photographer-role="identity.role ?? 'tech'"
         :photographer-name="identity.name"
-        :disabled="readOnly"
+        :disabled="readOnly || submitting"
       />
 
       <!-- 上传队列：识别中 / 失败卡片 -->
@@ -97,8 +99,9 @@
       </van-button>
       <PhotoInput
         ref="photoInputRef"
+        @compressing="labelPreparing = $event"
         class="inv__photo"
-        :disabled="readOnly"
+        :disabled="readOnly || submitting"
         @select="onPicked"
       />
     </div>
@@ -257,6 +260,8 @@ const identity = useIdentityStore()
 const batchStore = useCurrentBatchStore()
 const roomContext = useRoomContextStore()
 
+const hostBusy = ref(false)
+const labelPreparing = ref(false)
 const photoInputRef = ref<InstanceType<typeof PhotoInput> | null>(null)
 
 const roomId = computed(() => {
@@ -266,7 +271,7 @@ const roomId = computed(() => {
 })
 const batchId = computed<number | undefined>(() => {
   // 店长：无 batch_id（daily 后端解析）
-  if (identity.role === 'store_manager') return undefined
+  if (identity.role === 'store_manager') return stats.batch_id ?? undefined
   const q = route.query.batch_id
   if (q !== undefined && q !== null && q !== '') return Number(q)
   return roomContext.room?.batch_id ?? undefined
@@ -380,6 +385,7 @@ async function handleUploadResult(res: UploadResult, lastFile: File) {
     // 首次识别失败是初始尝试（不计重拍），之后每次橙失败对应一次重拍。
     if (orange.lastFile) orange.retryCount += 1
     orange.lastFile = lastFile
+    if (orange.url) URL.revokeObjectURL(orange.url)
     orange.url = toLocalUrl(lastFile)
     orange.show = true
   }
@@ -490,6 +496,7 @@ function resetOrange() {
   orange.show = false
   orange.retryCount = 0
   orange.lastFile = null
+  if (orange.url) URL.revokeObjectURL(orange.url)
   orange.url = ''
 }
 
@@ -541,6 +548,7 @@ async function onManualSubmit(assetNo: string) {
 
 /* ---------------- 无码登记（灰） ---------------- */
 const noCode = reactive({
+  requestId: '',
   show: false,
   prefillFile: null as File | null,
   submitting: false,
@@ -553,14 +561,22 @@ function openNoCode(fromOrange = false) {
   } else {
     noCode.prefillFile = null
   }
+  // getRandomValues also works on company LAN HTTP origins.
+  const bytes = crypto.getRandomValues(new Uint8Array(16))
+  bytes[6] = (bytes[6] & 15) | 64
+  bytes[8] = (bytes[8] & 63) | 128
+  const hex = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('')
+  noCode.requestId = `${hex.slice(0,8)}-${hex.slice(8,12)}-${hex.slice(12,16)}-${hex.slice(16,20)}-${hex.slice(20)}`
   noCode.show = true
 }
 
 async function onNoCodeSave(p: NoCodePayload) {
+  if (noCode.submitting) return
   noCode.submitting = true
   try {
     await createNoCodeRecord({
       file: p.deviceFile,
+      request_id: noCode.requestId,
       ...baseParams(),
       asset_type: p.asset_type,
       asset_name: p.asset_name,
@@ -783,6 +799,10 @@ onMounted(loadRecords)
 
 /* ---------------- 离开拦截（F-09 step5） ---------------- */
 function onBack() {
+  if (hostBusy.value || labelPreparing.value || queue.value.some(q => q.state === 'recognizing')) {
+    showToast('照片正在保存，请稍候')
+    return
+  }
   const failed = queue.value.filter((q) => q.state === 'failed').length
   const pending = stats.uncertain_count + failed
   if (pending > 0) {
@@ -816,10 +836,11 @@ const pendingDlg = reactive({
 /** 清单列表锚点，“返回处理”时滚动到置顶异常项 */
 const listAnchor = ref<HTMLElement | null>(null)
 
-function goMessages() {
+function goMessages(exportPath?: string) {
   router.push({
     path: '/messages',
     query: {
+      ...(exportPath ? { submitted_batch: String(stats.batch_id ?? batchId.value) } : {}),
       room_id: String(roomId.value),
       ...(batchId.value ? { batch_id: String(batchId.value) } : {}),
     },
@@ -841,7 +862,7 @@ async function doSubmit(force: boolean) {
     roomContext.setSubmitted(res.submitted_at)
     pendingDlg.show = false
     showToast('已提交')
-    goMessages()
+    goMessages(res.export_path)
   } catch (e) {
     if (e instanceof ApiError) {
       if (e.code === ErrorCode.NEED_CONFIRM) {
@@ -874,6 +895,10 @@ async function doSubmit(force: boolean) {
 async function goSubmit() {
   if (readOnly.value) {
     showToast('当前批次已结束，仅可查看')
+    return
+  }
+  if (hostBusy.value || labelPreparing.value || noCode.submitting || queue.value.length) {
+    showToast('请等待照片保存，失败的照片请先重试或移除')
     return
   }
   if (submitting.value) return

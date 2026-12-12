@@ -234,8 +234,8 @@ def export_duplicate(db: Session, batch_id: int) -> Tuple[bytes, str, str]:
     return buf.getvalue(), "重复编码清单.xlsx", XLSX_MIME
 
 
-def export_damage(db: Session, batch_id: int) -> Tuple[bytes, str, str]:
-    records = [r for r in _filter_records(db, batch_id, None, None, None)
+def export_damage(db: Session, batch_id: int, room_ids=None, room_type=None, floor=None) -> Tuple[bytes, str, str]:
+    records = [r for r in _filter_records(db, batch_id, room_ids, room_type, floor)
                if r.is_damaged == 1]
     room_map = {r.room_id: r for r in room_repo.get_by_ids(
         db, sorted({x.room_id for x in records}))}

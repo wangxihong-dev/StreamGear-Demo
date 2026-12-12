@@ -1,4 +1,4 @@
-/** 主机照片独立上传：只做完整性校验，不生成资产编码记录。 */
+/** 主机照片独立上传：保存高清图片和预览图。 */
 import { upload } from './http'
 import type { HostPhoto, PhotographerRole } from './types'
 

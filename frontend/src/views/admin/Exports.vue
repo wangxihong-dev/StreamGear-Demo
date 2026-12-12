@@ -50,7 +50,7 @@
           按房间盘点表
         </el-button>
         <el-button size="large" :loading="exporting === 'duplicate'" @click="doExport('duplicate')">
-          重复编码清单
+          全批次重复编码清单
         </el-button>
         <el-button type="danger" size="large" :loading="exporting === 'damage'" @click="doExport('damage')">
           损坏清单

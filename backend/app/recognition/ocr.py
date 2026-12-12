@@ -111,6 +111,7 @@ def build_paddle_ocr(
     - 始终显式传入本地模型目录，保证断网环境也不会触发公网下载；
     - 用 inspect.signature 探测构造函数参数名，避免 import 后硬编码版本判断。
     """
+    from app.core.config import get_settings
     from paddleocr import PaddleOCR
 
     dirs = _resolve_model_dirs(model_root)
@@ -129,6 +130,7 @@ def build_paddle_ocr(
             ),
             "text_detection_model_dir": str(dirs["det"]),
             "text_recognition_model_dir": str(dirs["rec"]),
+            "cpu_threads": get_settings().OCR_CPU_THREADS,
             "use_doc_orientation_classify": False,
             "use_doc_unwarping": False,
             "text_det_limit_side_len": det_limit_side_len,

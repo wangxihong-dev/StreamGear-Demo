@@ -2,16 +2,17 @@
   <section class="sg-card host-photo">
     <div class="host-photo__title">主机</div>
     <p class="host-photo__hint">
-      独立拍摄主机标签，仅校验完整条码与序列号区域，不识别或生成资产编码。
+      拍摄整台主机，保存高清照片。点击缩略图可查看大图。
     </p>
     <PhotoInput
+      high-definition
       camera-label="拍主机"
       album-label="选择主机照片"
       :disabled="disabled || uploading"
       @select="onPicked"
     />
     <div v-if="uploading" class="host-photo__status">
-      <van-loading size="16px" /> 正在校验并保存…
+      <van-loading size="16px" /> 正在保存主机照片…
     </div>
     <div v-if="items.length" class="host-photo__grid">
       <img
@@ -26,7 +27,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { showImagePreview, showToast } from 'vant'
 import { uploadHostPhoto } from '@/api/hostPhotos'
 import { ApiError } from '@/api/http'
@@ -35,6 +36,7 @@ import { photoUrl } from '@/utils/format'
 import PhotoInput from '@/components/h5/PhotoInput.vue'
 
 const props = defineProps<{
+  saved?: HostPhoto[]
   roomId: number
   batchId?: number
   photographerRole: PhotographerRole
@@ -42,12 +44,15 @@ const props = defineProps<{
   disabled?: boolean
 }>()
 
-const emit = defineEmits<{ (e: 'uploaded', item: HostPhoto): void }>()
+const emit = defineEmits<{ (e: 'uploaded', item: HostPhoto): void; (e: 'busy', busy: boolean): void }>()
 const uploading = ref(false)
-const items = ref<HostPhoto[]>([])
+const added = ref<HostPhoto[]>([])
+const items = computed(() => [...new Map([...(props.saved ?? []), ...added.value].map(item => [item.host_photo_id, item])).values()].reverse())
 
 async function onPicked(file: File) {
+  if (uploading.value) return
   uploading.value = true
+  emit('busy', true)
   try {
     const item = await uploadHostPhoto({
       file,
@@ -56,13 +61,14 @@ async function onPicked(file: File) {
       photographer_role: props.photographerRole,
       photographer_name: props.photographerName,
     })
-    items.value.unshift(item)
+    added.value.push(item)
     emit('uploaded', item)
     showToast('主机照片已保存')
   } catch (e) {
     showToast(e instanceof ApiError ? e.message : '主机照片上传失败，请重试')
   } finally {
     uploading.value = false
+    emit('busy', false)
   }
 }
 

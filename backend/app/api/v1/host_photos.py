@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from fastapi import APIRouter, Depends, File, Form, UploadFile
+from anyio import CapacityLimiter, to_thread
+from fastapi import Request
 from sqlalchemy.orm import Session
 
 from app.core.config import UPLOAD_MAX_BYTES
@@ -15,6 +17,7 @@ router = APIRouter(prefix="/host-photos", tags=["host-photos"])
 
 @router.post("/upload")
 async def upload_host_photo(
+    request: Request,
     room_id: int = Form(...),
     photographer_role: str = Form(...),
     photographer_name: str = Form(...),
@@ -22,9 +25,12 @@ async def upload_host_photo(
     file: UploadFile = File(...),
     db: Session = Depends(get_db),
 ):
-    data = await file.read(UPLOAD_MAX_BYTES + 1)
-    result = host_photo_service.upload_host_photo(
-        db, batch_id, room_id, photographer_role, photographer_name,
-        data, file.filename, file.content_type,
-    )
-    return envelope(data=result)
+    if not hasattr(request.app.state, "host_photo_slots"):
+        request.app.state.host_photo_slots = CapacityLimiter(2)
+    def store():
+        data = file.file.read(UPLOAD_MAX_BYTES + 1)
+        return host_photo_service.upload_host_photo(
+            db, batch_id, room_id, photographer_role, photographer_name,
+            data, file.filename, file.content_type,
+        )
+    return envelope(data=await to_thread.run_sync(store, limiter=request.app.state.host_photo_slots))

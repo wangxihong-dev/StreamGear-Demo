@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.core.response import BusinessError, not_found
 from app.db.models.host_photo import HostPhoto
-from app.recognition.host_validation import validate_host_photo
+from PIL import Image
 from app.repositories import host_photo_repo, room_repo
 from app.services import batch_service, permission_service, storage_service
 from app.services.serializers import photo_url
@@ -17,7 +17,7 @@ from app.services.serializers import photo_url
 logger = logging.getLogger(__name__)
 
 
-def _to_dict(photo: HostPhoto) -> dict:
+def photo_to_dict(photo: HostPhoto) -> dict:
     return {
         "host_photo_id": photo.host_photo_id,
         "batch_id": photo.batch_id,
@@ -50,14 +50,10 @@ def upload_host_photo(
     storage_service.validate_image_upload(len(data), filename, content_type)
     temp_path = None
     try:
-        temp_path, image, file_uuid = storage_service.save_temp(data)
-        validation = validate_host_photo(image)
-        if not validation.ok:
-            raise BusinessError(
-                4000,
-                "主机照片不完整，请完整拍摄条形码和序列号区域后重拍",
-                data={"reason": validation.message},
-            )
+        try:
+            temp_path, image, file_uuid = storage_service.save_temp(data, quality=95)
+        except (ValueError, OSError, Image.DecompressionBombError) as exc:
+            raise BusinessError(4000, "无法读取主机照片，请选择清晰的 JPG 或 PNG 照片") from exc
         photo = HostPhoto(
             batch_id=batch.batch_id,
             room_id=room.room_id,
@@ -74,21 +70,16 @@ def upload_host_photo(
         )
         photo.photo_path = rel
         photo.thumb_path = rel.replace(".jpg", "_thumb.jpg")
-        db.commit()
-        db.refresh(photo)
         try:
             storage_service.finalize_host_photo(
                 temp_path, image, batch.batch_date, room.room_id,
                 photo.host_photo_id, file_uuid,
             )
-        except OSError:
-            logger.exception("主机照片移动失败，补偿删除记录 %s", photo.host_photo_id)
-            storage_service.cleanup_temp(temp_path)
-            storage_service.delete_files([rel, photo.thumb_path])
-            db.delete(photo)
             db.commit()
-            raise BusinessError(5000, "主机照片保存失败，请重试")
-        return _to_dict(photo)
-    except Exception:
+        except Exception:
+            db.rollback()
+            storage_service.delete_files([rel, rel.replace(".jpg", "_thumb.jpg")])
+            raise
+        return photo_to_dict(photo)
+    finally:
         storage_service.cleanup_temp(temp_path)
-        raise

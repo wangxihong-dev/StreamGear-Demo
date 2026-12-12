@@ -2,16 +2,26 @@
 """房间相关 H5 路由（5.1 启用列表、8.5 本房间记录、9.1 pending、9.3 提交）。"""
 from __future__ import annotations
 
+import secrets
 from typing import Optional
 
-from fastapi import APIRouter, Depends, Query
+from anyio import CapacityLimiter, to_thread
+from itsdangerous import BadSignature, URLSafeTimedSerializer
 
+from fastapi import APIRouter, Depends, Query, Request, Response, HTTPException
+
+from app.api.v1.exports import _file_response
+from app.services import export_service
 from app.core.deps import get_db
 from app.core.response import envelope
 from app.schemas.submit import SubmitBody
 from app.services import record_service, room_service, submit_service
 
 router = APIRouter(tags=["房间"])
+# Single-worker deployment. Restart safely expires outstanding download grants.
+_export_signer = URLSafeTimedSerializer(secrets.token_bytes(32), salt="submitted-room-xlsx")
+_EXPORT_SECONDS = 3600
+
 
 
 @router.get("/rooms/enabled")
@@ -56,7 +66,29 @@ def room_pending(
 
 
 @router.post("/rooms/{room_id}/submit")
-def room_submit(room_id: int, body: SubmitBody, db=Depends(get_db)):
+def room_submit(room_id: int, body: SubmitBody, request: Request, response: Response, db=Depends(get_db)):
     """9.3 房间提交（逐间写状态，不自动发群）。"""
     data = submit_service.submit_room(db, room_id, body)
+    path = f"/api/v1/rooms/{room_id}/exports/{body.batch_id}"
+    response.set_cookie("room_download", _export_signer.dumps([room_id, body.batch_id]),
+                        max_age=_EXPORT_SECONDS, path=path, httponly=True,
+                        secure=request.url.scheme == "https", samesite="strict")
+    data["export_path"] = path
     return envelope(data=data)
+
+
+@router.get("/rooms/{room_id}/exports/{batch_id}")
+async def room_download(room_id: int, batch_id: int, request: Request, db=Depends(get_db)):
+    try:
+        scope = _export_signer.loads(request.cookies.get("room_download", ""), max_age=_EXPORT_SECONDS)
+    except BadSignature:
+        scope = None
+    if scope != [room_id, batch_id]:
+        raise HTTPException(403, "请在提交房间的浏览器内下载，下载授权有效期一小时")
+    if not hasattr(request.app.state, "room_export_slots"):
+        request.app.state.room_export_slots = CapacityLimiter(2)
+    result = await to_thread.run_sync(export_service.export_stocktake, db, batch_id, [room_id],
+                                      None, None, limiter=request.app.state.room_export_slots)
+    response = _file_response(*result)
+    response.headers["Cache-Control"] = "private, no-store"
+    return response

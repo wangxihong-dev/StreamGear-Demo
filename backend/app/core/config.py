@@ -64,7 +64,9 @@ class Settings(BaseSettings):
     # ---- 识别 ----
     OCR_DEVICE: str = "cpu"
     OCR_MODEL_DIR: str = "./models/paddleocr"
-    OCR_CONCURRENCY: int = 2
+    OCR_CPU_THREADS: int = Field(default=2, ge=1, le=16)
+    OCR_ACTIVE_UPLOADS: int = Field(default=4, ge=1, le=8)
+    OCR_CONCURRENCY: int = Field(default=2, ge=1, le=8)
     RECOGNIZE_TIMEOUT_SECONDS: int = 30
     # 置信度分级阈值（architecture 3.4，初始值，评测后回写）
     OCR_GREEN_MIN_SCORE: float = 0.85

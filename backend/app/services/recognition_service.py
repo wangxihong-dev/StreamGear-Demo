@@ -13,6 +13,10 @@
 from __future__ import annotations
 
 import logging
+import hashlib
+from uuid import UUID
+from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
 from datetime import datetime
 from pathlib import Path
@@ -71,6 +75,7 @@ def _recognize(image: Image.Image) -> dict:
     try:
         payload = future.result(timeout=settings.RECOGNIZE_TIMEOUT_SECONDS)
     except FutureTimeout:
+        future.cancel()
         raise BusinessError(CODE_RECOGNIZE_TIMEOUT, "识别超时，请重试")
     # RecognitionPayload 是 dataclass，to_dict 统一转 dict
     return payload.to_dict()
@@ -151,9 +156,6 @@ def _persist_and_finalize(
         record.damage_photo_paths = dmg_photo_rels
         record.damage_thumb_paths = dmg_thumb_rels
 
-    db.commit()
-    db.refresh(record)
-
     try:
         storage_service.finalize_tag_photo(
             temp_path, image, batch.batch_date, room.room_id,
@@ -168,9 +170,10 @@ def _persist_and_finalize(
         logger.exception("照片移动失败，补偿删除记录 %s", record.record_id)
         storage_service.cleanup_temp(temp_path)
         storage_service.cleanup_temp_many(damage_temp_paths or [])
-        db.delete(record)
-        db.commit()
+        storage_service.delete_files([tag_rel, *dmg_photo_rels])
+        db.rollback()
         raise BusinessError(5000, "照片保存失败，请重试")
+    db.commit()
     return record
 
 
@@ -380,7 +383,8 @@ def create_no_code(
     sku: Optional[str],
     is_damaged: bool,
     damage_desc: Optional[str],
-    damage_files: list[bytes],
+    damage_files: list[tuple[bytes, str | None, str | None]],
+    request_id: UUID | None = None,
 ) -> DeviceRecord:
     """三必填：设备照片、类型、名称；损坏时描述+损坏照片条件必填。"""
     validate_image(data, filename, content_type)
@@ -398,6 +402,13 @@ def create_no_code(
     batch = batch_service.resolve_batch_for_upload(db, role, batch_id)
     permission_service.assert_room_photograph(db, batch, room, role, name)
 
+    key = None
+    if request_id:
+        key = hashlib.sha256(f"{batch.batch_id}:{room_id}:{role}:{name}:{request_id}".encode()).hexdigest()
+        existing = db.scalar(select(DeviceRecord).where(DeviceRecord.submission_key == key))
+        if existing is not None:
+            return existing
+
     # 类型字典自动沉淀（user 项）
     type_name = asset_type.strip()
     dict_item = dict_service.get_or_create_type(db, type_name, name)
@@ -407,8 +418,8 @@ def create_no_code(
     # 先落损坏照片临时文件（失败时不会留下主照片临时文件）
     damage_temp_paths: list[Path] = []
     for blob, dmg_filename, dmg_content_type in damage_files:
-        validate_image(blob, dmg_filename, dmg_content_type)
         try:
+            validate_image(blob, dmg_filename, dmg_content_type)
             damage_temp_paths.append(storage_service.save_temp_bytes(blob))
         except Exception:
             storage_service.cleanup_temp_many(damage_temp_paths)
@@ -432,6 +443,7 @@ def create_no_code(
         status="no_code",
         ocr_raw_text=None,
     )
+    record.submission_key = key
     if is_damaged:
         record.is_damaged = 1
         record.damage_desc = damage_desc.strip()
@@ -440,6 +452,15 @@ def create_no_code(
             db, record, batch, room, temp_path, image, file_uuid,
             damage_temp_paths=damage_temp_paths,
         )
+    except IntegrityError:
+        db.rollback()
+        storage_service.cleanup_temp(temp_path)
+        storage_service.cleanup_temp_many(damage_temp_paths)
+        if key:
+            existing = db.scalar(select(DeviceRecord).where(DeviceRecord.submission_key == key))
+            if existing is not None:
+                return existing
+        raise
     except BusinessError:
         storage_service.cleanup_temp(temp_path)
         storage_service.cleanup_temp_many(damage_temp_paths)
