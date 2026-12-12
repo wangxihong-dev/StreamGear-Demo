@@ -87,11 +87,11 @@ def check_record_delete_permission(
     operator_name: str,
     is_admin: bool,
 ) -> None:
-    """8.8 软删除：H5 仅未提交 + 当天本人；admin 可删已提交。"""
+    """8.8 软删除：当天本人可删除误登的无码设备，其余记录提交后由后台处理。"""
     batch_service.require_open(batch)
     if is_admin:
         return
-    if record.submitted_at is not None:
+    if record.submitted_at is not None and record.status != "no_code":
         raise status_not_allowed("该记录已提交，H5 不可删除，请走 PC 后台")
     if record.photographer_name != operator_name:
         raise forbidden("只能删除本人拍摄的记录")

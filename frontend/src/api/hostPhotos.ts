@@ -1,5 +1,5 @@
 /** 主机照片独立上传：保存高清图片和预览图。 */
-import { upload } from './http'
+import { del, upload } from './http'
 import type { HostPhoto, PhotographerRole } from './types'
 
 export function uploadHostPhoto(params: {
@@ -18,4 +18,8 @@ export function uploadHostPhoto(params: {
     form.append('batch_id', String(params.batch_id))
   }
   return upload<HostPhoto>('/api/v1/host-photos/upload', form)
+}
+
+export function deleteHostPhoto(id: number, operatorName: string): Promise<unknown> {
+  return del(`/api/v1/host-photos/${id}`, { operator_name: operatorName })
 }

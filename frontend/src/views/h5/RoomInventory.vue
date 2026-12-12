@@ -40,6 +40,8 @@
       <HostPhotoPanel
         :saved="stats.host_photos"
         @busy="hostBusy = $event"
+        @uploaded="onHostUploaded"
+        @deleted="onHostDeleted"
         :room-id="roomId"
         :batch-id="batchId"
         :photographer-role="identity.role ?? 'tech'"
@@ -79,14 +81,16 @@
           v-for="r in orderedRecords"
           :key="r.record_id"
           :record="r"
-          :can-edit="canEditRecord(r)"
+          :can-edit="canEditRecord(r) && !submitting"
+          :deleting="deletingRecord === r.record_id"
           @view="viewRecord(r)"
           @edit="openEdit(r)"
           @damage="openDamage(r)"
           @cancel-damage="openCancelDamage(r)"
           @delete="onDelete(r)"
         />
-        <div v-if="!records.length && !queue.length" class="sg-empty">
+        <van-button v-if="loadError" block plain round @click="loadRecords">重新加载清单</van-button>
+        <div v-else-if="!records.length && !queue.length" class="sg-empty">
           还没有拍摄记录，点击下方“拍标签”开始清点。
         </div>
       </template>
@@ -94,7 +98,7 @@
 
     <!-- 底部固定操作条 -->
     <div class="inv__bar">
-      <van-button class="inv__nocode" plain round icon="add-o" @click="openNoCode(false)">
+      <van-button class="inv__nocode" :disabled="readOnly || submitting" plain round icon="add-o" @click="openNoCode(false)">
         无码登记
       </van-button>
       <PhotoInput
@@ -234,12 +238,13 @@ import {
 import { getPending, submitRoom } from '@/api/submit'
 import type {
   DeviceRecord,
+  HostPhoto,
   ExistingRecord,
   HardBlockData,
   RoomRecordsData,
   UploadResult,
 } from '@/api/types'
-import { formatTime, photoUrl } from '@/utils/format'
+import { formatTime, localDate, photoUrl } from '@/utils/format'
 import { toLocalUrl } from '@/utils/compress'
 import type { NoCodePayload } from '@/components/h5/NoCodeForm.vue'
 import type { EditPayload } from '@/components/h5/EditRecord.vue'
@@ -286,7 +291,7 @@ const roomName = computed(
 /** 只读：技术人员所在批次已结束 */
 const readOnly = computed(() => identity.role === 'tech' && batchStore.isClosed)
 
-const loading = ref(false)
+const loading = ref(true)
 const records = ref<DeviceRecord[]>([])
 const stats = reactive<RoomRecordsData>({
   room_id: 0,
@@ -709,11 +714,13 @@ async function onEditSave(payload: EditPayload) {
 }
 
 /* ---------------- 误拍软删除（8.8） ---------------- */
+const deletingRecord = ref<number | null>(null)
 async function onDelete(r: DeviceRecord) {
+  if (deletingRecord.value !== null || submitting.value) return
   try {
     await showConfirmDialog({
       title: '删除误拍记录',
-      message: `确定删除编号 ${r.asset_no || r.asset_name || '该设备'} 的记录吗？删除后不计入统计。`,
+      message: `${r.asset_name || r.asset_no || '该设备'} · ${formatTime(r.shot_at)}。删除后，清单和新导出的表格都会移除这条记录。`,
       confirmButtonText: '删除',
       confirmButtonColor: '#ee0a24',
     })
@@ -721,7 +728,9 @@ async function onDelete(r: DeviceRecord) {
     return
   }
   try {
+    deletingRecord.value = r.record_id
     await softDeleteRecord(r.record_id, identity.name)
+    records.value = records.value.filter(item => item.record_id !== r.record_id)
     showToast('已删除')
     await loadRecords()
   } catch (e) {
@@ -731,7 +740,11 @@ async function onDelete(r: DeviceRecord) {
       } else {
         showToast(e.message)
       }
+    } else {
+      showToast('删除失败，请重试')
     }
+  } finally {
+    deletingRecord.value = null
   }
 }
 
@@ -745,30 +758,41 @@ function viewRecord(r: DeviceRecord) {
 }
 
 /* ---------------- 权限：当天本人可改（Q-12），隔天只读 ---------------- */
-function todayStr(): string {
-  const d = new Date()
-  const mm = String(d.getMonth() + 1).padStart(2, '0')
-  const dd = String(d.getDate()).padStart(2, '0')
-  return `${d.getFullYear()}-${mm}-${dd}`
-}
 function canEditRecord(r: DeviceRecord): boolean {
   if (readOnly.value) return false
   if (r.photographer_name !== identity.name) return false
-  return formatTime(r.shot_at, 'date') === todayStr()
+  return formatTime(r.shot_at, 'date') === localDate()
 }
 
 /* ---------------- 清单加载 ---------------- */
+function onHostUploaded(item: HostPhoto) {
+  stats.host_photos = [...(stats.host_photos ?? []), item]
+  void loadRecords()
+}
+function onHostDeleted(id: number) {
+  stats.host_photos = (stats.host_photos ?? []).filter(p => p.host_photo_id !== id)
+  void loadRecords()
+}
+let latestLoad = 0
+const loaded = ref(false)
+const loadError = ref(false)
 async function loadRecords() {
-  loading.value = true
+  const request = ++latestLoad
+  loading.value = !loaded.value
+  loadError.value = false
   try {
     const data = await getRoomRecords(roomId.value, batchId.value)
+    if (request !== latestLoad) return
+    loaded.value = true
     Object.assign(stats, data)
     records.value = data.items
     if (data.submitted_at) roomContext.setSubmitted(data.submitted_at)
   } catch (e) {
-    if (e instanceof ApiError) showToast(e.message)
+    if (request !== latestLoad) return
+    loadError.value = true
+    showToast(e instanceof ApiError ? e.message : '清单刷新失败，请重试')
   } finally {
-    loading.value = false
+    if (request === latestLoad) loading.value = false
   }
 }
 
@@ -799,7 +823,7 @@ onMounted(loadRecords)
 
 /* ---------------- 离开拦截（F-09 step5） ---------------- */
 function onBack() {
-  if (hostBusy.value || labelPreparing.value || queue.value.some(q => q.state === 'recognizing')) {
+  if (deletingRecord.value !== null || hostBusy.value || labelPreparing.value || queue.value.some(q => q.state === 'recognizing')) {
     showToast('照片正在保存，请稍候')
     return
   }
@@ -897,7 +921,7 @@ async function goSubmit() {
     showToast('当前批次已结束，仅可查看')
     return
   }
-  if (hostBusy.value || labelPreparing.value || noCode.submitting || queue.value.length) {
+  if (deletingRecord.value !== null || hostBusy.value || labelPreparing.value || noCode.submitting || queue.value.length) {
     showToast('请等待照片保存，失败的照片请先重试或移除')
     return
   }
@@ -954,7 +978,8 @@ function onPendingBack() {
     display: flex;
     background: #fff;
     border-bottom: 1px solid #f2f3f5;
-    padding: 10px 4px;
+    padding: 14px 4px;
+    font-variant-numeric: tabular-nums;
   }
 
   .stat {
@@ -968,7 +993,7 @@ function onPendingBack() {
     }
     span {
       font-size: 11px;
-      color: #969799;
+      color: var(--sg-text-2);
       margin-top: 2px;
     }
     &--alert b {
@@ -1004,8 +1029,8 @@ function onPendingBack() {
   &__nocode {
     flex-shrink: 0;
     height: 52px;
-    color: #ff9700;
-    border-color: #ff9700;
+    color: var(--sg-primary);
+    border-color: #b8d3ed;
   }
 
   &__photo {
@@ -1047,7 +1072,7 @@ function onPendingBack() {
 
   &__hint {
     font-size: 12px;
-    color: #969799;
+    color: var(--sg-text-2);
     margin: 4px 0 8px;
   }
 

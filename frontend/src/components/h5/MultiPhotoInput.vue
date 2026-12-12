@@ -7,14 +7,14 @@
       @click="preview(idx)"
     >
       <img :src="p.url" alt="照片" />
-      <span
+      <button type="button" aria-label="移除这张照片"
         v-if="!disabled"
         class="multi-photo__del"
         @click.stop="remove(idx)"
-      >×</span>
+      >×</button>
     </div>
     <div
-      v-if="!disabled && files.length < max"
+      v-if="!disabled && !preparing && files.length < max"
       class="multi-photo__add"
       @click="cameraInput?.click()"
     >
@@ -22,7 +22,7 @@
       <span class="multi-photo__tip">拍照</span>
     </div>
     <div
-      v-if="!disabled && files.length < max"
+      v-if="!disabled && !preparing && files.length < max"
       class="multi-photo__add multi-photo__add--album"
       @click="albumInput?.click()"
     >
@@ -49,7 +49,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { showImagePreview } from 'vant'
 import { compressImage, toLocalUrl } from '../../utils/compress'
 
@@ -68,31 +68,37 @@ const emit = defineEmits<{
 
 const cameraInput = ref<HTMLInputElement | null>(null)
 const albumInput = ref<HTMLInputElement | null>(null)
-const files = ref<Array<File | Blob>>([...props.modelValue])
+const files = computed(() => props.modelValue)
 const previews = ref<Array<{ url: string }>>([])
-
-// 初始化预览（外部初始传入文件时）
-;[...props.modelValue].forEach((f) => previews.value.push({ url: toLocalUrl(f) }))
-
-const canAdd = computed(() => files.value.length < props.max)
+let revision = 0
+const preparing = ref(false)
+function releasePreviews() {
+  for (const item of previews.value) URL.revokeObjectURL(item.url)
+}
+watch(files, (value) => {
+  revision++
+  releasePreviews()
+  previews.value = value.map(file => ({ url: toLocalUrl(file) }))
+}, { immediate: true, flush: 'sync' })
+onBeforeUnmount(() => { revision++; releasePreviews() })
 
 async function onChange(ev: Event) {
   const target = ev.target as HTMLInputElement
   const raw = target.files?.[0]
   target.value = ''
-  if (!raw || !canAdd.value) return
-  const compressed = await compressImage(raw)
-  files.value.push(compressed)
-  previews.value.push({ url: toLocalUrl(compressed) })
-  emit('update:modelValue', files.value)
+  if (!raw || preparing.value || props.disabled || files.value.length >= props.max) return
+  const current = revision
+  preparing.value = true
+  try {
+    const compressed = await compressImage(raw)
+    if (current === revision && !props.disabled) emit('update:modelValue', [...files.value, compressed])
+  } finally {
+    preparing.value = false
+  }
 }
 
 function remove(idx: number) {
-  const p = previews.value[idx]
-  if (p) URL.revokeObjectURL(p.url)
-  files.value.splice(idx, 1)
-  previews.value.splice(idx, 1)
-  emit('update:modelValue', files.value)
+  emit('update:modelValue', files.value.filter((_, i) => i !== idx))
 }
 
 function preview(idx: number) {
@@ -134,8 +140,9 @@ function preview(idx: number) {
     position: absolute;
     top: 0;
     right: 0;
-    width: 20px;
-    height: 20px;
+    width: 36px;
+    min-height: 36px;
+    border: 0;
     line-height: 18px;
     text-align: center;
     background: rgba(0, 0, 0, 0.55);

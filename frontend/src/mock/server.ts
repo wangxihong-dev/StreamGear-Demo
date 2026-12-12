@@ -12,6 +12,7 @@ import type {
   DeviceRecord,
   DuplicateInfo,
   EnabledRoomItem,
+  HostPhoto,
   LedgerRow,
   MyRoomItem,
   Paged,
@@ -737,6 +738,8 @@ function ensureUpload(fields: Record<string, string>, files: Record<string, Arra
   return role
 }
 
+const hostPhotos: HostPhoto[] = []
+let nextPhotoId = 0
 route('POST', '/api/v1/host-photos/upload', async (c) => {
   const { fields, files } = c
   const role = ensureUpload(fields, files)
@@ -744,8 +747,8 @@ route('POST', '/api/v1/host-photos/upload', async (c) => {
   const batchId = resolveBatchId(role, fields.batch_id, roomId)
   assertBatchOpen(batchId)
   const url = await blobToDataUrl(files.file[0])
-  return {
-    host_photo_id: Date.now(),
+  const item = {
+    host_photo_id: ++nextPhotoId,
     batch_id: batchId,
     room_id: roomId,
     photographer_name: fields.photographer_name,
@@ -753,6 +756,19 @@ route('POST', '/api/v1/host-photos/upload', async (c) => {
     thumb_url: url,
     shot_at: nowStr(),
   }
+  hostPhotos.push(item)
+  return item
+})
+
+route('DELETE', '/api/v1/host-photos/:id', (c) => {
+  const index = hostPhotos.findIndex(p => p.host_photo_id === Number(c.params.id))
+  const photo = hostPhotos[index]
+  if (!photo) fail(4040, '主机照片不存在或已删除')
+  assertBatchOpen(photo.batch_id)
+  if ((c.body as {operator_name?: string}).operator_name !== photo.photographer_name) fail(4030, '只能删除本人的照片')
+  if (!photo.shot_at.startsWith(todayStr())) fail(4094, '只能删除当天的照片')
+  hostPhotos.splice(index, 1)
+  return { host_photo_id: photo.host_photo_id }
 })
 
 route('POST', '/api/v1/recognition/upload', (c) => {
@@ -983,6 +999,7 @@ route('GET', '/api/v1/rooms/:id/records', (c) => {
     duplicate_count: list.filter((r) => r.status === 'duplicate_code').length,
     recheck_count: list.filter((r) => r.need_recheck === 1).length,
     submitted_at: submittedAt,
+    host_photos: hostPhotos.filter(p => p.room_id === roomId && p.batch_id === batchId),
     items: ordered,
   }
 })
@@ -1066,10 +1083,9 @@ route('POST', '/api/v1/records/:id/damage/cancel', (c) => {
 
 route('DELETE', '/api/v1/records/:id', (c) => {
   const operator = (c.body as { operator_name?: string }).operator_name ?? ''
-  const rec = records.find((r) => r.record_id === Number(c.params.id))
-  if (!rec) fail(4040, '记录不存在或已删除')
+  const rec = findEditableRecord(Number(c.params.id), operator)
   if (!mockAdminLoggedIn) {
-    if (rec.submitted_at) fail(4094, '已提交记录不可删除，请联系队长在 PC 删除')
+    if (rec.submitted_at && rec.status !== 'no_code') fail(4094, '已提交记录不可删除，请联系队长在 PC 删除')
     if (rec.photographer_name !== operator) fail(4030, '只能删除本人的记录')
   }
   rec.is_deleted = 1

@@ -8,31 +8,38 @@
       high-definition
       camera-label="拍主机"
       album-label="选择主机照片"
-      :disabled="disabled || uploading"
+      :disabled="disabled || busy"
       @select="onPicked"
     />
     <div v-if="uploading" class="host-photo__status">
       <van-loading size="16px" /> 正在保存主机照片…
     </div>
     <div v-if="items.length" class="host-photo__grid">
-      <img
-        v-for="item in items"
-        :key="item.host_photo_id"
-        :src="photoUrl(item.thumb_url)"
-        alt="主机照片"
-        @click="preview(item.photo_url)"
-      />
+      <div v-for="item in items" :key="item.host_photo_id" class="host-photo__tile">
+        <button class="host-photo__preview" type="button" aria-label="查看主机大图" @click="preview(item.photo_url)">
+          <img :src="photoUrl(item.thumb_url || item.photo_url)" loading="lazy" decoding="async" alt="主机照片" />
+        </button>
+        <button v-if="canDelete(item)" type="button" class="host-photo__remove" :disabled="busy" @click="selected = item">删除照片</button>
+      </div>
     </div>
+    <van-dialog :show="!!selected" title="删除这张主机照片？" show-cancel-button
+      confirm-button-text="删除照片" confirm-button-color="var(--sg-danger)"
+      @cancel="selected = null" @confirm="removeSelected">
+      <div v-if="selected" class="host-photo__confirm">
+        <img :src="photoUrl(selected.thumb_url || selected.photo_url)" alt="即将删除的主机照片" />
+        <p>{{ selected.shot_at }} · {{ selected.photographer_name }}</p>
+      </div>
+    </van-dialog>
   </section>
 </template>
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { showImagePreview, showToast } from 'vant'
-import { uploadHostPhoto } from '@/api/hostPhotos'
+import { deleteHostPhoto, uploadHostPhoto } from '@/api/hostPhotos'
 import { ApiError } from '@/api/http'
 import type { HostPhoto, PhotographerRole } from '@/api/types'
-import { photoUrl } from '@/utils/format'
+import { localDate, photoUrl } from '@/utils/format'
 import PhotoInput from '@/components/h5/PhotoInput.vue'
 
 const props = defineProps<{
@@ -44,13 +51,42 @@ const props = defineProps<{
   disabled?: boolean
 }>()
 
-const emit = defineEmits<{ (e: 'uploaded', item: HostPhoto): void; (e: 'busy', busy: boolean): void }>()
+const emit = defineEmits<{
+  (e: 'uploaded', item: HostPhoto): void
+  (e: 'deleted', id: number): void
+  (e: 'busy', busy: boolean): void
+}>()
 const uploading = ref(false)
-const added = ref<HostPhoto[]>([])
-const items = computed(() => [...new Map([...(props.saved ?? []), ...added.value].map(item => [item.host_photo_id, item])).values()].reverse())
+const deleting = ref(false)
+const busy = computed(() => uploading.value || deleting.value)
+const selected = ref<HostPhoto | null>(null)
+const items = computed(() => [...(props.saved ?? [])].reverse())
+
+function canDelete(item: HostPhoto) {
+  return !props.disabled && item.photographer_name === props.photographerName && item.shot_at.slice(0, 10) === localDate()
+}
+
+async function removeSelected() {
+  const item = selected.value
+  selected.value = null
+  if (!item || busy.value || !canDelete(item)) return
+  deleting.value = true
+  emit('busy', true)
+  try {
+    await deleteHostPhoto(item.host_photo_id, props.photographerName)
+    emit('deleted', item.host_photo_id)
+    showToast('主机照片已删除')
+  } catch (e) {
+    if (e instanceof ApiError && e.code === 4040) emit('deleted', item.host_photo_id)
+    showToast(e instanceof ApiError ? e.message : '删除失败，请重试')
+  } finally {
+    deleting.value = false
+    emit('busy', false)
+  }
+}
 
 async function onPicked(file: File) {
-  if (uploading.value) return
+  if (busy.value || props.disabled) return
   uploading.value = true
   emit('busy', true)
   try {
@@ -61,7 +97,6 @@ async function onPicked(file: File) {
       photographer_role: props.photographerRole,
       photographer_name: props.photographerName,
     })
-    added.value.push(item)
     emit('uploaded', item)
     showToast('主机照片已保存')
   } catch (e) {
@@ -102,6 +137,11 @@ function preview(url: string) {
     font-size: 13px;
   }
 
+  &__preview, &__remove { display: block; width: 100%; padding: 0; border: 0; background: none; }
+  &__preview img { display: block; }
+  &__remove { color: var(--sg-danger); font-size: 13px; }
+  &__confirm { text-align: center; padding: 16px; color: var(--sg-text-2); }
+  &__confirm img { width: 112px; height: 112px; object-fit: cover; border-radius: 14px; }
   &__grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);

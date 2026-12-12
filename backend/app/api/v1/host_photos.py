@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from app.core.config import UPLOAD_MAX_BYTES
 from app.core.response import envelope
 from app.db.session import get_db
+from app.schemas.record import RecordDeleteBody
 from app.services import host_photo_service
 
 router = APIRouter(prefix="/host-photos", tags=["host-photos"])
@@ -34,3 +35,8 @@ async def upload_host_photo(
             data, file.filename, file.content_type,
         )
     return envelope(data=await to_thread.run_sync(store, limiter=request.app.state.host_photo_slots))
+
+
+@router.delete("/{photo_id}")
+def delete_host_photo(photo_id: int, body: RecordDeleteBody, db: Session = Depends(get_db)):
+    return envelope(data=host_photo_service.delete_host_photo(db, photo_id, body.operator_name))

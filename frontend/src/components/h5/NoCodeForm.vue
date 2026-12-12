@@ -11,13 +11,13 @@
     <div class="nocode">
       <div class="nocode__head">
         <span class="nocode__title">无码设备登记</span>
-        <van-icon name="cross" size="20" @click="emit('update:show', false)" />
+        <van-icon v-if="!submitting" name="cross" size="20" @click="emit('update:show', false)" />
       </div>
 
       <div class="nocode__body">
         <!-- 设备照片（必填 1 张） -->
         <div class="nocode__label">设备照片 <b class="req">*</b></div>
-        <MultiPhotoInput v-model="deviceFiles" :max="1" />
+        <MultiPhotoInput v-if="show" :disabled="submitting" v-model="deviceFiles" :max="1" />
 
         <!-- 资产类型（必填） -->
         <div class="nocode__label">资产类型 <b class="req">*</b></div>
@@ -70,7 +70,7 @@
             class="nocode__cell"
           />
           <div class="nocode__label">损坏部位照片 <b class="req">*</b>（至少 1 张）</div>
-          <MultiPhotoInput v-model="damageFiles" :max="6" />
+          <MultiPhotoInput v-if="show" :disabled="submitting" v-model="damageFiles" :max="6" />
         </div>
       </div>
 

@@ -8,24 +8,24 @@
     <div class="welcome__body">
       <div class="welcome__section-title">请选择你的身份</div>
       <div class="welcome__roles">
-        <div
+        <button type="button"
           class="role-card"
-          :class="{ 'role-card--active': role === 'tech' }"
+          :aria-pressed="role === 'tech'" :class="{ 'role-card--active': role === 'tech' }"
           @click="role = 'tech'"
         >
-          <div class="role-card__icon">📷</div>
+          <div class="role-card__icon"><van-icon name="photograph" /></div>
           <div class="role-card__name">技术人员</div>
           <div class="role-card__desc">集中盘点 · 勾选房间认领</div>
-        </div>
-        <div
+        </button>
+        <button type="button"
           class="role-card"
-          :class="{ 'role-card--active': role === 'store_manager' }"
+          :aria-pressed="role === 'store_manager'" :class="{ 'role-card--active': role === 'store_manager' }"
           @click="role = 'store_manager'"
         >
-          <div class="role-card__icon">🏪</div>
+          <div class="role-card__icon"><van-icon name="shop-o" /></div>
           <div class="role-card__name">店长</div>
           <div class="role-card__desc">日常自查 · 清点长期负责房间</div>
-        </div>
+        </button>
       </div>
 
       <van-field
@@ -92,23 +92,28 @@ function onEnter() {
 
   &__header {
     padding: 56px 24px 24px;
-    text-align: center;
-    background: linear-gradient(135deg, #1989fa 0%, #2b6cb0 100%);
-    color: #fff;
+    text-align: left;
+    max-width: 540px;
+    width: 100%;
+    margin: 0 auto;
+    color: var(--sg-text);
   }
   &__logo {
-    font-size: 30px;
+    font-size: 38px;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: -1.4px;
   }
   &__subtitle {
     margin-top: 6px;
     font-size: 15px;
-    opacity: 0.92;
+    color: var(--sg-text-2);
   }
   &__body {
     flex: 1;
-    padding: 24px 20px 40px;
+    padding: 16px 20px 40px;
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
   }
   &__section-title {
     font-size: 15px;
@@ -129,15 +134,19 @@ function onEnter() {
 }
 
 .role-card {
-  border: 2px solid var(--sg-border);
-  border-radius: 12px;
+  font: inherit;
+  color: var(--sg-text);
+  background: var(--sg-card);
+  border: 1px solid var(--sg-border);
+  border-radius: 18px;
   padding: 20px 12px;
   text-align: center;
   flex: 1;
   transition: border-color 0.15s, background 0.15s;
 
   &__icon {
-    font-size: 38px;
+    color: var(--sg-primary);
+    font-size: 28px;
     line-height: 1;
   }
   &__name {

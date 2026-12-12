@@ -64,3 +64,39 @@ def test_mobile_photos_and_scoped_workbook(client, db):
     assert client.get(f'{PREFIX}/rooms/{rooms[1].room_id}/exports/{batch.batch_id}').status_code == 403
     client.cookies.clear()
     assert client.get(path).status_code == 403
+
+
+def test_delete_mistakes_after_submission(client, db):
+    batch = make_full_zone_batch(db)
+    room = db.query(Room).order_by(Room.room_id).first()
+    claim(db, batch.batch_id, [room.room_id], '小王')
+    fields = dict(batch_id=batch.batch_id, room_id=room.room_id, photographer_role='tech', photographer_name='小王')
+    image = io.BytesIO()
+    Image.new('RGB', (400, 300), 'navy').save(image, 'JPEG')
+    files = {'file': ('photo.jpg', image.getvalue(), 'image/jpeg')}
+    def upload(path, **extra):
+        result = client.post(f'{PREFIX}/{path}', data={**fields, **extra}, files=files).json()
+        assert result['code'] == 0, result
+        return result['data']
+    missed = upload('host-photos/upload')
+    keep = upload('host-photos/upload')
+    for name in ['误登记', '保留设备']:
+        item = upload('records/no-code', asset_type='采集卡', asset_name=name, request_id=str(uuid4()))
+        if name == '误登记':
+            record_id = item['record_id']
+    path = client.post(f'{PREFIX}/rooms/{room.room_id}/submit', json=fields).json()['data']['export_path']
+    for suffix in [f'host-photos/{missed["host_photo_id"]}', f'records/{record_id}']:
+        def remove(operator):
+            return client.request('DELETE', f'{PREFIX}/{suffix}', json={'operator_name': operator}).json()['code']
+        assert remove('其他人') == 4030
+        assert remove('小王') == 0
+        assert remove('小王') == 4040
+    assert client.get(missed['photo_url']).status_code == 404
+    assert client.get(missed['thumb_url']).status_code == 404
+    data = client.get(f'{PREFIX}/rooms/{room.room_id}/records', params={'batch_id': batch.batch_id}).json()['data']
+    assert [p['host_photo_id'] for p in data['host_photos']] == [keep['host_photo_id']]
+    assert data['total_count'] == data['no_code_count'] == 1
+    sheet = load_workbook(io.BytesIO(client.get(path).content)).active
+    assert len(sheet._images) == 2
+    assert [r['asset_name'] for r in data['items']] == ['保留设备']
+    assert sum(row[3] == '无码' for row in sheet.values) == 1

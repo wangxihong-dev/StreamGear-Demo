@@ -3,7 +3,7 @@
     <div class="rec__main" @click="emit('view')">
       <img
         v-if="thumb"
-        :src="thumb"
+        :src="thumb" loading="lazy" decoding="async"
         class="rec__thumb"
         alt="设备照片"
       />
@@ -11,9 +11,9 @@
 
       <div class="rec__info">
         <div class="rec__line1">
-          <span class="rec__no">{{ record.asset_no || '无码设备' }}</span>
+          <span class="rec__no">{{ record.asset_no || record.asset_name || '无码设备' }}</span>
         </div>
-        <div class="rec__line2">{{ record.asset_name || record.asset_type }}</div>
+        <div v-if="record.asset_no" class="rec__line2">{{ record.asset_name || record.asset_type }}</div>
         <div class="rec__line3">
           <span>{{ record.asset_type }}</span>
           <span v-if="record.brand" class="rec__brand">{{ record.brand }}</span>
@@ -39,11 +39,11 @@
       <span class="rec__act" @click="emit('edit')">改信息</span>
       <span v-if="record.is_damaged === 0" class="rec__act" @click="emit('damage')">标记损坏</span>
       <span v-else class="rec__act rec__act--cancel" @click="emit('cancelDamage')">取消损坏</span>
-      <span
-        v-if="!record.submitted_at"
+      <button type="button" :disabled="deleting"
+        v-if="!record.submitted_at || record.status === 'no_code'"
         class="rec__act rec__act--del"
         @click="emit('delete')"
-      >删除误拍</span>
+      >{{ deleting ? '正在删除…' : record.status === 'no_code' ? '删除无码设备' : '删除误拍' }}</button>
     </div>
   </div>
 </template>
@@ -55,6 +55,7 @@ import { formatTime, isAbnormalRecord, photoUrl } from '../../utils/format'
 
 const props = defineProps<{
   record: DeviceRecord
+  deleting?: boolean
   canEdit: boolean
 }>()
 
@@ -75,14 +76,13 @@ const thumb = computed(() =>
 <style scoped lang="scss">
 .rec {
   background: #fff;
-  border-radius: 10px;
-  padding: 10px;
+  border-radius: 16px;
+  padding: 12px;
   margin-bottom: 10px;
   border: 1px solid #f2f3f5;
 
   &--abnormal {
-    border-color: rgba(238, 10, 36, 0.45);
-    box-shadow: 0 0 0 1px rgba(238, 10, 36, 0.12);
+    border-color: #dedee5;
   }
 
   &__main {
@@ -174,9 +174,13 @@ const thumb = computed(() =>
   &__act {
     font-size: 13px;
     color: #1989fa;
-    min-height: 24px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     &--del {
-      color: #ee0a24;
+      background: transparent;
+      border: 0;
+      color: var(--sg-danger);
       margin-left: auto;
     }
     &--cancel {

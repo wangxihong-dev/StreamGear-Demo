@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 import logging
-from datetime import datetime
+from datetime import date, datetime
 
 from sqlalchemy.orm import Session
 
-from app.core.response import BusinessError, not_found
+from app.core.response import BusinessError, forbidden, not_found, status_not_allowed
 from app.db.models.host_photo import HostPhoto
 from PIL import Image
 from app.repositories import host_photo_repo, room_repo
@@ -83,3 +83,20 @@ def upload_host_photo(
         return photo_to_dict(photo)
     finally:
         storage_service.cleanup_temp(temp_path)
+
+
+def delete_host_photo(db: Session, photo_id: int, operator_name: str) -> dict:
+    photo = host_photo_repo.get_by_id(db, photo_id, lock=True)
+    if photo is None:
+        raise not_found("主机照片不存在或已删除")
+    batch = batch_service.require_batch(db, photo.batch_id)
+    batch_service.require_open(batch)
+    if photo.photographer_name != operator_name:
+        raise forbidden("只能删除本人拍摄的主机照片")
+    if batch.batch_date != date.today():
+        raise status_not_allowed("只能删除当天盘点的主机照片")
+    paths = [path for path in (photo.photo_path, photo.thumb_path) if path]
+    db.delete(photo)
+    db.commit()
+    storage_service.delete_files(paths)
+    return {"host_photo_id": photo_id}

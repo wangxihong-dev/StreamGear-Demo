@@ -17,12 +17,15 @@ def add(db: Session, photo: HostPhoto) -> HostPhoto:
     return photo
 
 
-def get_by_id(db: Session, host_photo_id: int) -> Optional[HostPhoto]:
-    return db.execute(
+def get_by_id(db: Session, host_photo_id: int, *, lock: bool = False) -> Optional[HostPhoto]:
+    stmt = (
         select(HostPhoto)
         .join(Stocktake, Stocktake.batch_id == HostPhoto.batch_id)
         .where(HostPhoto.host_photo_id == host_photo_id, Stocktake.is_deleted == 0)
-    ).scalar_one_or_none()
+    )
+    if lock:
+        stmt = stmt.with_for_update()
+    return db.execute(stmt).scalar_one_or_none()
 
 
 def list_for_export(
