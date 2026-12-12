@@ -1,0 +1,5 @@
+file,short_id,target_type,expected_asset_no,expected_ten_digit,annotation_note
+demo-label-01.jpg,demo1,ten_digit,2099000001,2099000001,合成条形码
+demo-label-02.jpg,demo2,ten_digit,2099000002,2099000002,合成条形码
+demo-label-03.jpg,demo3,ten_digit,2099000003,2099000003,合成条形码
+demo-label-04.jpg,demo4,ten_digit,2099000004,2099000004,合成条形码

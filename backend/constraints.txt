@@ -1,0 +1,27 @@
+# paddlex 3.0.3 的 ie/multimodal/ocr 扩展（由 paddleocr 3.0.3 声明依赖）在 2026 年
+# 的包源上会解析到 langchain 1.x / pandas 3.x 等新大版本，依赖求解大规模回溯且
+# 与 paddlex 3.0.x 代码不兼容。此处把该传递依赖树锁定在 paddlex 3.0.3 同代
+# （2024Q4~2025Q1）版本。这些包均为 paddleocr 声明依赖的传递包，并非新增依赖。
+# 用法：pip install -r requirements.txt -c constraints.txt
+langchain==0.3.14
+langchain-core==0.3.29
+langchain-community==0.3.14
+langchain-openai==0.2.14
+langgraph==0.2.62
+langsmith==0.2.10
+openai==1.63.2
+pandas==2.2.3
+scipy==1.15.2
+scikit-learn==1.6.1
+scikit-image==0.25.0
+matplotlib==3.10.0
+imageio==2.37.0
+imgaug==0.4.0
+shapely==2.0.6
+pypdfium2==4.30.1
+tiktoken==0.8.0
+tokenizers==0.21.0
+safetensors==0.4.5
+sentencepiece==0.2.0
+huggingface-hub==0.27.1
+GPUtil==1.4.0

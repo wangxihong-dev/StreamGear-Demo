@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1528" height="1200" viewBox="0 0 1528 1200" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">
+<rect x="0" y="0" width="1528" height="1200" fill="#ffffff"/>
+<rect x="34" y="20" width="1460" height="1160" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="764.0" y="66" text-anchor="middle" font-size="33" font-weight="700" fill="#0f3a5c">StreamGear 直播间设备智能清点系统 · 总体架构图</text>
+<text x="764.0" y="98" text-anchor="middle" font-size="17" fill="#5b7186">私有化本地部署 · 内网运行 · 拍照即识别 · 全流程可追溯（v0.3.1）</text>
+<rect x="34" y="118" width="150" height="116" rx="10" fill="#1f7a8c"/>
+<text x="109.0" y="168.0" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">终端层</text>
+<text x="109.0" y="194.0" text-anchor="middle" font-size="12.5" fill="#eaf0f5" letter-spacing="1">CLIENT</text>
+<rect x="204.0" y="118" width="629.0" height="116" rx="9" fill="#f2f9fa" stroke="#9fc6cf" stroke-width="1.5"/>
+<text x="518.5" y="164.0" text-anchor="middle" font-size="18" font-weight="700" fill="#16384f">H5 手机端</text>
+<text x="518.5" y="188.0" text-anchor="middle" font-size="12.5" fill="#6b7f92">技术人员：拍照识别 · 颜色认领</text>
+<text x="518.5" y="206.0" text-anchor="middle" font-size="12.5" fill="#6b7f92">清点提交 · 手动/无码登记</text>
+<rect x="845.0" y="118" width="629.0" height="116" rx="9" fill="#f2f9fa" stroke="#9fc6cf" stroke-width="1.5"/>
+<text x="1159.5" y="164.0" text-anchor="middle" font-size="18" font-weight="700" fill="#16384f">PC 管理后台</text>
+<text x="1159.5" y="188.0" text-anchor="middle" font-size="12.5" fill="#6b7f92">管理员：批次管理 · 房间/设备</text>
+<text x="1159.5" y="206.0" text-anchor="middle" font-size="12.5" fill="#6b7f92">待办工作台 · 台账 · 看板</text>
+<polygon points="757.0,244 771.0,244 764.0,254" fill="#90a4b8"/>
+<text x="782.0" y="253" font-size="15" fill="#7e93a7">浏览器 / 内网访问（H5 与后台同一套后端）</text>
+<rect x="34" y="262" width="150" height="100" rx="10" fill="#2a6f97"/>
+<text x="109.0" y="304.0" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">接入层</text>
+<text x="109.0" y="330.0" text-anchor="middle" font-size="12.5" fill="#eaf0f5" letter-spacing="1">API</text>
+<rect x="204.0" y="262" width="629.0" height="100" rx="9" fill="#f1f7fb" stroke="#a9c4d8" stroke-width="1.5"/>
+<text x="518.5" y="300.0" text-anchor="middle" font-size="18" font-weight="700" fill="#16384f">FastAPI / Uvicorn</text>
+<text x="518.5" y="324.0" text-anchor="middle" font-size="12.5" fill="#6b7f92">REST API 统一接口 · 鉴权与口令登录</text>
+<rect x="845.0" y="262" width="629.0" height="100" rx="9" fill="#f1f7fb" stroke="#a9c4d8" stroke-width="1.5"/>
+<text x="1159.5" y="300.0" text-anchor="middle" font-size="18" font-weight="700" fill="#16384f">静态资源服务</text>
+<text x="1159.5" y="324.0" text-anchor="middle" font-size="12.5" fill="#6b7f92">/uploads 照片与缩略图 · 批次地图</text>
+<polygon points="757.0,372 771.0,372 764.0,382" fill="#90a4b8"/>
+<text x="782.0" y="381" font-size="15" fill="#7e93a7">请求 / 响应</text>
+<rect x="34" y="390" width="150" height="104" rx="10" fill="#2b7f7a"/>
+<text x="109.0" y="434.0" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">业务服务层</text>
+<text x="109.0" y="460.0" text-anchor="middle" font-size="12.5" fill="#eaf0f5" letter-spacing="1">SERVICE</text>
+<rect x="204.0" y="390" width="201.7" height="104" rx="9" fill="#f1f9f7" stroke="#a9cdc9" stroke-width="1.5"/>
+<text x="304.8" y="430.0" text-anchor="middle" font-size="18" font-weight="700" fill="#16384f">批次管理</text>
+<text x="304.8" y="454.0" text-anchor="middle" font-size="12.5" fill="#6b7f92">集中/日常盘点 · 批次地图</text>
+<rect x="417.7" y="390" width="201.7" height="104" rx="9" fill="#f1f9f7" stroke="#a9cdc9" stroke-width="1.5"/>
+<text x="518.5" y="430.0" text-anchor="middle" font-size="18" font-weight="700" fill="#16384f">颜色认领</text>
+<text x="518.5" y="454.0" text-anchor="middle" font-size="12.5" fill="#6b7f92">分区认领 · 责任到人</text>
+<rect x="631.3" y="390" width="201.7" height="104" rx="9" fill="#f1f9f7" stroke="#a9cdc9" stroke-width="1.5"/>
+<text x="732.2" y="430.0" text-anchor="middle" font-size="18" font-weight="700" fill="#16384f">设备记录</text>
+<text x="732.2" y="454.0" text-anchor="middle" font-size="12.5" fill="#6b7f92">三级查重 · 重复处理</text>
+<rect x="845.0" y="390" width="201.7" height="104" rx="9" fill="#f1f9f7" stroke="#a9cdc9" stroke-width="1.5"/>
+<text x="945.8" y="430.0" text-anchor="middle" font-size="18" font-weight="700" fill="#16384f">房间管理</text>
+<text x="945.8" y="454.0" text-anchor="middle" font-size="12.5" fill="#6b7f92">启用/停用 · 强制级联删除</text>
+<rect x="1058.7" y="390" width="201.7" height="104" rx="9" fill="#f1f9f7" stroke="#a9cdc9" stroke-width="1.5"/>
+<text x="1159.5" y="430.0" text-anchor="middle" font-size="18" font-weight="700" fill="#16384f">待办 / 台账</text>
+<text x="1159.5" y="454.0" text-anchor="middle" font-size="12.5" fill="#6b7f92">6 类待办 · 跨批次台账</text>
+<rect x="1272.3" y="390" width="201.7" height="104" rx="9" fill="#f1f9f7" stroke="#a9cdc9" stroke-width="1.5"/>
+<text x="1373.2" y="430.0" text-anchor="middle" font-size="18" font-weight="700" fill="#16384f">看板 / 催办</text>
+<text x="1373.2" y="454.0" text-anchor="middle" font-size="12.5" fill="#6b7f92">进度可视化 · 一键催办</text>
+<polygon points="757.0,504 771.0,504 764.0,514" fill="#90a4b8"/>
+<text x="782.0" y="513" font-size="15" fill="#7e93a7">调用识别引擎</text>
+<rect x="34" y="522" width="150" height="104" rx="10" fill="#c2703d"/>
+<text x="109.0" y="566.0" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">识别引擎层</text>
+<text x="109.0" y="592.0" text-anchor="middle" font-size="12.5" fill="#eaf0f5" letter-spacing="1">LOCAL AI</text>
+<rect x="204.0" y="522" width="415.3" height="104" rx="9" fill="#fdf6f0" stroke="#ddb59a" stroke-width="1.5"/>
+<text x="411.7" y="562.0" text-anchor="middle" font-size="18" font-weight="700" fill="#16384f">PaddleOCR（本地离线）</text>
+<text x="411.7" y="586.0" text-anchor="middle" font-size="12.5" fill="#6b7f92">文本检测 det · 文本识别 rec · 方向分类 cls</text>
+<rect x="631.3" y="522" width="415.3" height="104" rx="9" fill="#fdf6f0" stroke="#ddb59a" stroke-width="1.5"/>
+<text x="839.0" y="562.0" text-anchor="middle" font-size="18" font-weight="700" fill="#16384f">二维码解码</text>
+<text x="839.0" y="586.0" text-anchor="middle" font-size="12.5" fill="#6b7f92">标签二维码兜底识别</text>
+<rect x="1058.7" y="522" width="415.3" height="104" rx="9" fill="#fdf6f0" stroke="#ddb59a" stroke-width="1.5"/>
+<text x="1266.3" y="562.0" text-anchor="middle" font-size="18" font-weight="700" fill="#16384f">绿/黄/橙三级置信度</text>
+<text x="1266.3" y="586.0" text-anchor="middle" font-size="12.5" fill="#6b7f92">高置信自动入库 · 低置信重拍/手动</text>
+<polygon points="757.0,636 771.0,636 764.0,646" fill="#90a4b8"/>
+<text x="782.0" y="645" font-size="15" fill="#7e93a7">读写数据 / 读取本地模型</text>
+<rect x="34" y="654" width="150" height="100" rx="10" fill="#3a5a8c"/>
+<text x="109.0" y="696.0" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">数据层</text>
+<text x="109.0" y="722.0" text-anchor="middle" font-size="12.5" fill="#eaf0f5" letter-spacing="1">DATA</text>
+<rect x="204.0" y="654" width="629.0" height="100" rx="9" fill="#f3f6fb" stroke="#b3c2d8" stroke-width="1.5"/>
+<text x="518.5" y="692.0" text-anchor="middle" font-size="18" font-weight="700" fill="#16384f">MySQL 数据库（5 张表）</text>
+<text x="518.5" y="716.0" text-anchor="middle" font-size="12.5" fill="#6b7f92">stocktake · room · room_claim · device_record · asset_type_dict</text>
+<rect x="845.0" y="654" width="629.0" height="100" rx="9" fill="#f3f6fb" stroke="#b3c2d8" stroke-width="1.5"/>
+<text x="1159.5" y="692.0" text-anchor="middle" font-size="18" font-weight="700" fill="#16384f">本地文件存储</text>
+<text x="1159.5" y="716.0" text-anchor="middle" font-size="12.5" fill="#6b7f92">标签照片 · 缩略图 · 损坏照 · 批次地图</text>
+<rect x="34" y="770" width="150" height="118" rx="10" fill="#5a6b7b"/>
+<text x="109.0" y="821.0" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">运行环境</text>
+<text x="109.0" y="847.0" text-anchor="middle" font-size="12.5" fill="#eaf0f5" letter-spacing="1">ON-PREMISE</text>
+<rect x="204" y="770" width="1270" height="118" rx="10" fill="#f6f8fa" stroke="#c2ccd6" stroke-width="1.5"/>
+<rect x="220.0" y="792" width="300.5" height="74" rx="9" fill="#ffffff" stroke="#c2ccd6" stroke-width="1.5"/>
+<text x="370.2" y="817.0" text-anchor="middle" font-size="18" font-weight="700" fill="#16384f">公司内网 / 普通 PC</text>
+<text x="370.2" y="841.0" text-anchor="middle" font-size="12.5" fill="#6b7f92">CPU 运行 · 无需 GPU</text>
+<rect x="532.5" y="792" width="300.5" height="74" rx="9" fill="#ffffff" stroke="#c2ccd6" stroke-width="1.5"/>
+<text x="682.8" y="817.0" text-anchor="middle" font-size="18" font-weight="700" fill="#16384f">一键启动</text>
+<text x="682.8" y="841.0" text-anchor="middle" font-size="12.5" fill="#6b7f92">MySQL→后端→前端</text>
+<rect x="845.0" y="792" width="300.5" height="74" rx="9" fill="#ffffff" stroke="#c2ccd6" stroke-width="1.5"/>
+<text x="995.2" y="817.0" text-anchor="middle" font-size="18" font-weight="700" fill="#16384f">数据安全</text>
+<text x="995.2" y="841.0" text-anchor="middle" font-size="12.5" fill="#6b7f92">本地存储 · 可备份恢复</text>
+<rect x="1157.5" y="792" width="300.5" height="74" rx="9" fill="#ffffff" stroke="#c2ccd6" stroke-width="1.5"/>
+<text x="1307.8" y="817.0" text-anchor="middle" font-size="18" font-weight="700" fill="#16384f">离线可用</text>
+<text x="1307.8" y="841.0" text-anchor="middle" font-size="12.5" fill="#6b7f92">模型预置 · 不依赖公网</text>
+<rect x="34" y="906" width="1460" height="86" rx="8" fill="#f0f6fb"/>
+<rect x="34" y="906" width="5" height="86" fill="#2a6f97"/>
+<text x="56" y="938" font-size="14.5" font-weight="700" fill="#2b4d68">架构说明</text>
+<text x="134" y="938" font-size="14.5" fill="#35516a">系统采用经典分层架构，AI 仅在“识别录入”环节，其余盘点流程（认领、查重、台账、看板）均为确定性业务逻辑；</text>
+<text x="56" y="964" font-size="14.5" fill="#35516a">全部组件可在公司内网一台普通 PC 上运行，OCR 模型与照片均本地存储，不联网、不触发公网下载，数据可备份、可恢复。</text>
+<text x="1494" y="1016" text-anchor="end" font-size="12.5" fill="#93a3b3">StreamGear 直播间设备智能清点系统 · 总体架构图（求职作品集）</text>
+</svg>

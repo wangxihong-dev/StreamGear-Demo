@@ -1,0 +1,16 @@
+# 依赖与构建产物
+node_modules/
+dist/
+dist-ssr/
+.vite/
+
+# 本地/临时文件
+*.local
+*.log
+.DS_Store
+Thumbs.db
+
+# 本工程的 .env.development / .env.production 仅含 mock 开关与同源 base，
+# 无任何敏感信息，需要纳入版本管理（根 .gitignore 默认忽略 .env.*，这里反向放开）
+!.env.development
+!.env.production

@@ -1,0 +1,35 @@
+{
+  "name": "streamgear-frontend",
+  "version": "0.2.0",
+  "private": true,
+  "description": "StreamGear 直播间设备清点系统前端（单 Vite 工程，/h5 与 /admin 两套入口）",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build:h5": "vite build",
+    "build:admin": "vite build --mode admin",
+    "build": "vue-tsc --noEmit && vite build && vite build --mode admin",
+    "preview": "vite preview",
+    "type-check": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "axios": "^1.7.7",
+    "compressorjs": "^1.2.1",
+    "element-plus": "^2.8.8",
+    "pinia": "^2.2.6",
+    "vant": "^4.9.10",
+    "vue": "^3.5.13",
+    "vue-router": "^4.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "@vant/auto-import-resolver": "^1.2.1",
+    "@vitejs/plugin-vue": "^5.2.0",
+    "sass": "^1.81.0",
+    "typescript": "~5.6.3",
+    "unplugin-auto-import": "^0.18.5",
+    "unplugin-vue-components": "^0.27.4",
+    "vite": "^5.4.11",
+    "vue-tsc": "^2.1.10"
+  }
+}

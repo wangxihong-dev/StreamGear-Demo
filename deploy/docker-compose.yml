@@ -1,0 +1,91 @@
+# ============================================================
+# StreamGear 内网单机部署：mysql + backend + nginx 三服务
+# 用法：在 deploy/ 目录下执行  docker compose up -d --build
+# 变量来自项目根目录 .env（与本文件同目录的上级），见 .env.example
+# ============================================================
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: streamgear-mysql
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-authentication-plugin=caching_sha2_password
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-streamgear}
+      TZ: Asia/Shanghai
+    volumes:
+      - mysql_data:/var/lib/mysql
+    # 仅加入内网网络，不向宿主机发布端口；调试时可临时解开 ports 注释
+    # ports:
+    #   - "127.0.0.1:3306:3306"
+    networks:
+      - streamgear-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: streamgear-backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: mysql+pymysql://root:${MYSQL_ROOT_PASSWORD}@mysql:3306/${MYSQL_DATABASE:-streamgear}?charset=utf8mb4
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      FEISHU_WEBHOOK_TECH_URL: ${FEISHU_WEBHOOK_TECH_URL:-}
+      FEISHU_WEBHOOK_STORE_URL: ${FEISHU_WEBHOOK_STORE_URL:-}
+      FEISHU_WEBHOOK_SECRET: ${FEISHU_WEBHOOK_SECRET:-}
+      UPLOAD_DIR: /app/uploads
+      OCR_DEVICE: ${OCR_DEVICE:-cpu}
+      OCR_MODEL_DIR: ${OCR_MODEL_DIR:-/app/models/paddleocr}
+      OCR_CONCURRENCY: ${OCR_CONCURRENCY:-2}
+      RECOGNIZE_TIMEOUT_SECONDS: ${RECOGNIZE_TIMEOUT_SECONDS:-30}
+      ADMIN_TOKEN_TTL_HOURS: ${ADMIN_TOKEN_TTL_HOURS:-12}
+      APP_ENV: ${APP_ENV:-prod}
+      APP_HOST: 0.0.0.0
+      APP_PORT: "8000"
+      TZ: Asia/Shanghai
+    volumes:
+      - uploads_data:/app/uploads
+      # 模型文件不走公网：将预置好的模型目录只读挂载进容器（见 deployment.md 6.3）
+      - ${HOST_MODEL_DIR:-./models/paddleocr}:/app/models/paddleocr:ro
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - streamgear-net
+    # 单 worker：同步端点走线程池，OCR 推理在原生层释放 GIL；理由见 architecture.md 第 5 节
+    command: >
+      sh -c "alembic upgrade head &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 1"
+
+  nginx:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.nginx
+    container_name: streamgear-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - uploads_data:/var/www/uploads:ro
+    depends_on:
+      - backend
+    networks:
+      - streamgear-net
+
+volumes:
+  mysql_data:
+  uploads_data:
+
+networks:
+  streamgear-net:
+    driver: bridge

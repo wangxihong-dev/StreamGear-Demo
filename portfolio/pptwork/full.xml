@@ -1,0 +1,1858 @@
+<presentation id="demo-deck" xmlns="https://www.larkoffice.com/sml/2.0" width="960" height="540">
+  <title>直播间设备智能清点解决方案</title>
+  <theme>
+    <textStyles>
+      <headline fontColor="rgba(31, 35, 41, 1)"/>
+      <sub-headline fontColor="rgba(31, 35, 41, 1)"/>
+      <body fontColor="rgba(31, 35, 41, 1)"/>
+      <caption fontColor="rgba(155, 158, 162, 1)" fontSize="14"/>
+    </textStyles>
+  </theme>
+  <slide id="pzz">
+    <style>
+      <fill id="fzz">
+        <fillColor color="rgba(16, 42, 48, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="60" height="4" topLeftX="60" topLeftY="150" presetHandlers="2" type="rect" id="bAY">
+        <fill>
+          <fillColor color="rgba(194, 112, 61, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="840" height="70" topLeftX="60" topLeftY="176" type="text" id="bAG">
+        <content verticalAlign="top" fontSize="44" fontFamily="思源黑体" color="rgba(255, 255, 255, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(255, 255, 255, 1)" fontSize="44">直播间设备智能清点解决方案</span></strong></p>
+        </content>
+      </shape>
+      <shape width="840" height="34" topLeftX="60" topLeftY="262" type="text" id="bAb">
+        <content verticalAlign="top" fontSize="19" fontFamily="思源黑体" color="rgba(200, 214, 218, 1)" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><span color="rgba(200, 214, 218, 1)" fontSize="19">StreamGear · 私有化本地部署 · 拍照即识别</span></p>
+        </content>
+      </shape>
+      <line id="bAs" startX="60" startY="330" endX="300.00208332429116" endY="330">
+        <border color="rgba(120, 150, 156, 1)" width="1"/>
+      </line>
+      <shape width="840" height="24" topLeftX="60" topLeftY="350" type="text" id="bAO">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(170, 190, 196, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(170, 190, 196, 1)" fontSize="14">手机拍照识别 · 颜色分区认领 · 三级查重 · 台账看板</span></p>
+        </content>
+      </shape>
+      <shape width="840" height="22" topLeftX="60" topLeftY="470" type="text" id="bAM">
+        <content verticalAlign="top" fontSize="13" fontFamily="思源黑体" color="rgba(150, 172, 178, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(150, 172, 178, 1)" fontSize="13">求职作品集 · 版本 v0.3.1</span></p>
+        </content>
+      </shape>
+    </data>
+    <note id="bAE">
+      <content>
+        <p>开场：我做的是一套面向直播公司的设备智能清点系统，全程私有化本地部署、断网可用，下面从痛点、方案、架构到落地价值依次介绍。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pze">
+    <style>
+      <fill id="fze">
+        <fillColor color="rgba(250, 247, 242, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="500" height="20" topLeftX="60" topLeftY="40" type="text" id="bAA">
+        <content verticalAlign="top" fontSize="12" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" lineSpacing="multiple:1.4" letterSpacing="1" textAlign="left">
+          <p><span color="rgba(194, 112, 61, 1)" fontSize="12">01 · 背景 BACKGROUND</span></p>
+        </content>
+      </shape>
+      <shape width="840" height="42" topLeftX="60" topLeftY="62" type="text" id="bAP">
+        <content verticalAlign="top" fontSize="26" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="26">直播设备多、盘点频繁，传统方式已跟不上</span></strong></p>
+        </content>
+      </shape>
+      <shape width="46" height="4" topLeftX="60" topLeftY="112" presetHandlers="2" type="rect" id="bAC">
+        <fill>
+          <fillColor color="rgba(194, 112, 61, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <line id="bAk" startX="116" startY="114" endX="900.0006377548426" endY="114">
+        <border color="rgba(210, 200, 188, 1)" width="1"/>
+      </line>
+      <shape width="500" height="18" topLeftX="60" topLeftY="506" type="text" id="bAL">
+        <content verticalAlign="top" fontSize="10" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="10">StreamGear · 直播间设备智能清点解决方案</span></p>
+        </content>
+      </shape>
+      <shape width="40" height="18" topLeftX="860" topLeftY="506" type="text" id="bAV">
+        <content verticalAlign="top" fontSize="10" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="right">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="10">2</span></p>
+        </content>
+      </shape>
+      <shape width="840" height="260" topLeftX="60" topLeftY="140" type="text" id="bAz">
+        <content verticalAlign="top" fontSize="15" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" lineSpacing="multiple:1.7" textAlign="left">
+          <p><span color="rgba(28, 40, 50, 1)" fontSize="15">直播运营公司在多个直播间内配置大量可移动设备——摄像机、补光灯、声卡、麦克风、监视器、推流设备及各类线材配件。</span></p>
+          <p><span color="rgba(28, 40, 50, 1)" fontSize="15">设备数量多、型号杂、借用流转频繁；在大型活动、集中开播前，需要对各房间设备进行快速清点核对，确保设备齐全、状态正常、责任清晰。</span></p>
+          <p><span color="rgba(28, 40, 50, 1)" fontSize="15">传统清点以纸质表单或电子表格为主，依赖人工逐台核对、手工抄写编号，再由专人汇总；在设备与房间数量较大时，效率低、易漏、易重、难追溯。</span></p>
+        </content>
+      </shape>
+    </data>
+    <note id="bAi">
+      <content>
+        <p>先讲背景：直播公司设备多、盘点频繁，而纸质或表格的人工方式在规模一大就暴露效率和准确性问题。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pzk">
+    <style>
+      <fill id="fzk">
+        <fillColor color="rgba(250, 247, 242, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="500" height="20" topLeftX="60" topLeftY="40" type="text" id="bVV">
+        <content verticalAlign="top" fontSize="12" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" lineSpacing="multiple:1.4" letterSpacing="1" textAlign="left">
+          <p><span color="rgba(194, 112, 61, 1)" fontSize="12">02 · 痛点 PAIN POINTS</span></p>
+        </content>
+      </shape>
+      <shape width="840" height="42" topLeftX="60" topLeftY="62" type="text" id="bVY">
+        <content verticalAlign="top" fontSize="26" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="26">盘点工作的六个典型痛点</span></strong></p>
+        </content>
+      </shape>
+      <shape width="46" height="4" topLeftX="60" topLeftY="112" presetHandlers="2" type="rect" id="bVw">
+        <fill>
+          <fillColor color="rgba(194, 112, 61, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <line id="bVP" startX="116" startY="114" endX="900.0006377548426" endY="114">
+        <border color="rgba(210, 200, 188, 1)" width="1"/>
+      </line>
+      <shape width="500" height="18" topLeftX="60" topLeftY="506" type="text" id="bVO">
+        <content verticalAlign="top" fontSize="10" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="10">StreamGear · 直播间设备智能清点解决方案</span></p>
+        </content>
+      </shape>
+      <shape width="40" height="18" topLeftX="860" topLeftY="506" type="text" id="bVv">
+        <content verticalAlign="top" fontSize="10" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="right">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="10">3</span></p>
+        </content>
+      </shape>
+      <shape width="40" height="30" topLeftX="60" topLeftY="142" type="text" id="bVJ">
+        <content verticalAlign="top" fontSize="20" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(194, 112, 61, 1)" fontSize="20">01</span></strong></p>
+        </content>
+      </shape>
+      <shape width="364" height="26" topLeftX="108" topLeftY="140" type="text" id="bVz">
+        <content verticalAlign="top" fontSize="16" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="16">清点效率低</span></strong></p>
+        </content>
+      </shape>
+      <shape width="364" height="40" topLeftX="108" topLeftY="168" type="text" id="bVC">
+        <content verticalAlign="top" fontSize="13" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="13">人工逐台核对、手工抄写，单台耗时长</span></p>
+        </content>
+      </shape>
+      <line id="bVG" startX="60" startY="220" endX="462.0012437791704" endY="220">
+        <border color="rgba(222, 214, 202, 1)" width="1"/>
+      </line>
+      <shape width="40" height="30" topLeftX="488" topLeftY="142" type="text" id="bVf">
+        <content verticalAlign="top" fontSize="20" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(194, 112, 61, 1)" fontSize="20">02</span></strong></p>
+        </content>
+      </shape>
+      <shape width="364" height="26" topLeftX="536" topLeftY="140" type="text" id="bAm">
+        <content verticalAlign="top" fontSize="16" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="16">易漏盘重复</span></strong></p>
+        </content>
+      </shape>
+      <shape width="364" height="40" topLeftX="536" topLeftY="168" type="text" id="bVk">
+        <content verticalAlign="top" fontSize="13" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="13">缺乏实时校验，漏盘、重复难即时发现</span></p>
+        </content>
+      </shape>
+      <line id="bVM" startX="488" startY="220" endX="890.0012437791704" endY="220">
+        <border color="rgba(222, 214, 202, 1)" width="1"/>
+      </line>
+      <shape width="40" height="30" topLeftX="60" topLeftY="250" type="text" id="bVe">
+        <content verticalAlign="top" fontSize="20" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(194, 112, 61, 1)" fontSize="20">03</span></strong></p>
+        </content>
+      </shape>
+      <shape width="364" height="26" topLeftX="108" topLeftY="248" type="text" id="bAB">
+        <content verticalAlign="top" fontSize="16" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="16">编号抄写易错</span></strong></p>
+        </content>
+      </shape>
+      <shape width="364" height="40" topLeftX="108" topLeftY="276" type="text" id="bVL">
+        <content verticalAlign="top" fontSize="13" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="13">编号较长，手抄出错导致账实不一致</span></p>
+        </content>
+      </shape>
+      <line id="bVb" startX="60" startY="328" endX="462.0012437791704" endY="328">
+        <border color="rgba(222, 214, 202, 1)" width="1"/>
+      </line>
+      <shape width="40" height="30" topLeftX="488" topLeftY="250" type="text" id="bVp">
+        <content verticalAlign="top" fontSize="20" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(194, 112, 61, 1)" fontSize="20">04</span></strong></p>
+        </content>
+      </shape>
+      <shape width="364" height="26" topLeftX="536" topLeftY="248" type="text" id="bVF">
+        <content verticalAlign="top" fontSize="16" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="16">责任不清晰</span></strong></p>
+        </content>
+      </shape>
+      <shape width="364" height="40" topLeftX="536" topLeftY="276" type="text" id="bAK">
+        <content verticalAlign="top" fontSize="13" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="13">多人同时盘点，缺少分区认领机制</span></p>
+        </content>
+      </shape>
+      <line id="bAZ" startX="488" startY="328" endX="890.0012437791704" endY="328">
+        <border color="rgba(222, 214, 202, 1)" width="1"/>
+      </line>
+      <shape width="40" height="30" topLeftX="60" topLeftY="358" type="text" id="bVi">
+        <content verticalAlign="top" fontSize="20" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(194, 112, 61, 1)" fontSize="20">05</span></strong></p>
+        </content>
+      </shape>
+      <shape width="364" height="26" topLeftX="108" topLeftY="356" type="text" id="bVE">
+        <content verticalAlign="top" fontSize="16" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="16">进度不透明</span></strong></p>
+        </content>
+      </shape>
+      <shape width="364" height="40" topLeftX="108" topLeftY="384" type="text" id="bVo">
+        <content verticalAlign="top" fontSize="13" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="13">管理者难实时掌握各房间、人员进度</span></p>
+        </content>
+      </shape>
+      <line id="bVQ" startX="60" startY="436" endX="462.0012437791704" endY="436">
+        <border color="rgba(222, 214, 202, 1)" width="1"/>
+      </line>
+      <shape width="40" height="30" topLeftX="488" topLeftY="358" type="text" id="bVX">
+        <content verticalAlign="top" fontSize="20" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(194, 112, 61, 1)" fontSize="20">06</span></strong></p>
+        </content>
+      </shape>
+      <shape width="364" height="26" topLeftX="536" topLeftY="356" type="text" id="bVA">
+        <content verticalAlign="top" fontSize="16" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="16">数据分散</span></strong></p>
+        </content>
+      </shape>
+      <shape width="364" height="40" topLeftX="536" topLeftY="384" type="text" id="bVs">
+        <content verticalAlign="top" fontSize="13" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="13">批次、房间、设备、认领导不到一起</span></p>
+        </content>
+      </shape>
+      <line id="bVN" startX="488" startY="436" endX="890.0012437791704" endY="436">
+        <border color="rgba(222, 214, 202, 1)" width="1"/>
+      </line>
+    </data>
+    <note id="bVS">
+      <content>
+        <p>痛点聚焦：效率低、漏盘重复、抄写错误、责任不清、进度不透明、数据分散，这六个问题是系统要解决的核心。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pzt">
+    <style>
+      <fill id="fzt">
+        <fillColor color="rgba(250, 247, 242, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="500" height="20" topLeftX="60" topLeftY="40" type="text" id="bAX">
+        <content verticalAlign="top" fontSize="12" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" lineSpacing="multiple:1.4" letterSpacing="1" textAlign="left">
+          <p><span color="rgba(194, 112, 61, 1)" fontSize="12">03 · 方案 OVERVIEW</span></p>
+        </content>
+      </shape>
+      <shape width="840" height="42" topLeftX="60" topLeftY="62" type="text" id="bAh">
+        <content verticalAlign="top" fontSize="26" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="26">一套系统覆盖盘点全流程</span></strong></p>
+        </content>
+      </shape>
+      <shape width="46" height="4" topLeftX="60" topLeftY="112" presetHandlers="2" type="rect" id="bAc">
+        <fill>
+          <fillColor color="rgba(194, 112, 61, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <line id="bAt" startX="116" startY="114" endX="900.0006377548426" endY="114">
+        <border color="rgba(210, 200, 188, 1)" width="1"/>
+      </line>
+      <shape width="500" height="18" topLeftX="60" topLeftY="506" type="text" id="bAw">
+        <content verticalAlign="top" fontSize="10" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="10">StreamGear · 直播间设备智能清点解决方案</span></p>
+        </content>
+      </shape>
+      <shape width="40" height="18" topLeftX="860" topLeftY="506" type="text" id="bAS">
+        <content verticalAlign="top" fontSize="10" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="right">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="10">4</span></p>
+        </content>
+      </shape>
+      <shape width="840" height="26" topLeftX="60" topLeftY="138" type="text" id="bAu">
+        <content verticalAlign="top" fontSize="15" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(28, 40, 50, 1)" fontSize="15">以“拍照即识别”为入口，把识别、认领、查重、提交、台账与看板整合到同一平台</span></p>
+        </content>
+      </shape>
+      <shape width="132" height="96" topLeftX="60" topLeftY="190" presetHandlers="8" type="rect" id="bAT">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(214, 206, 194, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="132" height="4" topLeftX="60" topLeftY="190" presetHandlers="0" type="rect" id="bAv">
+        <fill>
+          <fillColor color="rgba(31, 122, 140, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="132" height="24" topLeftX="60" topLeftY="212" type="text" id="bAR">
+        <content verticalAlign="top" fontSize="15" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="15">拍照识别</span></strong></p>
+        </content>
+      </shape>
+      <shape width="132" height="30" topLeftX="60" topLeftY="248" type="text" id="bAa">
+        <content verticalAlign="top" fontSize="12" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="12">拍照识别编号</span></p>
+        </content>
+      </shape>
+      <shape width="132" height="96" topLeftX="201" topLeftY="190" presetHandlers="8" type="rect" id="bAH">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(214, 206, 194, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="132" height="4" topLeftX="201" topLeftY="190" presetHandlers="0" type="rect" id="bAJ">
+        <fill>
+          <fillColor color="rgba(31, 122, 140, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="132" height="24" topLeftX="201" topLeftY="212" type="text" id="bAr">
+        <content verticalAlign="top" fontSize="15" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="15">颜色认领</span></strong></p>
+        </content>
+      </shape>
+      <shape width="132" height="30" topLeftX="201" topLeftY="248" type="text" id="bAl">
+        <content verticalAlign="top" fontSize="12" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="12">认领责任到人</span></p>
+        </content>
+      </shape>
+      <shape width="132" height="96" topLeftX="342" topLeftY="190" presetHandlers="8" type="rect" id="bAx">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(214, 206, 194, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="132" height="4" topLeftX="342" topLeftY="190" presetHandlers="0" type="rect" id="bAf">
+        <fill>
+          <fillColor color="rgba(31, 122, 140, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="132" height="24" topLeftX="342" topLeftY="212" type="text" id="bAn">
+        <content verticalAlign="top" fontSize="15" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="15">三级查重</span></strong></p>
+        </content>
+      </shape>
+      <shape width="132" height="30" topLeftX="342" topLeftY="248" type="text" id="bAd">
+        <content verticalAlign="top" fontSize="12" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="12">三级查重防重</span></p>
+        </content>
+      </shape>
+      <shape width="132" height="96" topLeftX="483" topLeftY="190" presetHandlers="8" type="rect" id="bAI">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(214, 206, 194, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="132" height="4" topLeftX="483" topLeftY="190" presetHandlers="0" type="rect" id="bAe">
+        <fill>
+          <fillColor color="rgba(31, 122, 140, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="132" height="24" topLeftX="483" topLeftY="212" type="text" id="bAD">
+        <content verticalAlign="top" fontSize="15" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="15">批次房间</span></strong></p>
+        </content>
+      </shape>
+      <shape width="132" height="30" topLeftX="483" topLeftY="248" type="text" id="bAW">
+        <content verticalAlign="top" fontSize="12" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="12">批次房间强删</span></p>
+        </content>
+      </shape>
+      <shape width="132" height="96" topLeftX="624" topLeftY="190" presetHandlers="8" type="rect" id="bAq">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(214, 206, 194, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="132" height="4" topLeftX="624" topLeftY="190" presetHandlers="0" type="rect" id="bAp">
+        <fill>
+          <fillColor color="rgba(31, 122, 140, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="132" height="24" topLeftX="624" topLeftY="212" type="text" id="bAF">
+        <content verticalAlign="top" fontSize="15" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="15">待办台账</span></strong></p>
+        </content>
+      </shape>
+      <shape width="132" height="30" topLeftX="624" topLeftY="248" type="text" id="bAy">
+        <content verticalAlign="top" fontSize="12" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="12">异常归集台账</span></p>
+        </content>
+      </shape>
+      <shape width="132" height="96" topLeftX="765" topLeftY="190" presetHandlers="8" type="rect" id="bAg">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(214, 206, 194, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="132" height="4" topLeftX="765" topLeftY="190" presetHandlers="0" type="rect" id="bAo">
+        <fill>
+          <fillColor color="rgba(31, 122, 140, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="132" height="24" topLeftX="765" topLeftY="212" type="text" id="bAQ">
+        <content verticalAlign="top" fontSize="15" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="15">看板催办</span></strong></p>
+        </content>
+      </shape>
+      <shape width="132" height="30" topLeftX="765" topLeftY="248" type="text" id="bAU">
+        <content verticalAlign="top" fontSize="12" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="12">看板进度催办</span></p>
+        </content>
+      </shape>
+      <shape width="840" height="24" topLeftX="60" topLeftY="310" type="text" id="bAj">
+        <content verticalAlign="top" fontSize="13" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="13">H5 手机端（技术人员）与 PC 后台（管理员）共用同一套后端，数据实时一致</span></p>
+        </content>
+      </shape>
+    </data>
+    <note id="bAN">
+      <content>
+        <p>方案总览：六大能力覆盖盘点全流程，手机端和后台共用一套后端，数据实时一致。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pzA">
+    <style>
+      <fill id="fzA">
+        <fillColor color="rgba(250, 247, 242, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="500" height="20" topLeftX="60" topLeftY="40" type="text" id="bVy">
+        <content verticalAlign="top" fontSize="12" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" lineSpacing="multiple:1.4" letterSpacing="1" textAlign="left">
+          <p><span color="rgba(194, 112, 61, 1)" fontSize="12">04 · 架构 ARCHITECTURE</span></p>
+        </content>
+      </shape>
+      <shape width="840" height="36" topLeftX="60" topLeftY="60" type="text" id="bVh">
+        <content verticalAlign="top" fontSize="25" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="25">私有化本地部署的总体架构</span></strong></p>
+        </content>
+      </shape>
+      <shape width="46" height="4" topLeftX="60" topLeftY="102" presetHandlers="2" type="rect" id="bVR">
+        <fill>
+          <fillColor color="rgba(194, 112, 61, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <line id="bVD" startX="116" startY="104" endX="900.0006377548426" endY="104">
+        <border color="rgba(210, 200, 188, 1)" width="1"/>
+      </line>
+      <img id="bVU" src="DemoAssetc90d0dad" width="438" height="340" topLeftX="261" topLeftY="118">
+        <crop type="rect" leftOffset="33.19417475728153" rightOffset="33.19417475728153" topOffset="0" bottomOffset="0"/>
+      </img>
+      <shape width="840" height="20" topLeftX="60" topLeftY="462" type="text" id="bVr">
+        <content verticalAlign="top" fontSize="11.5" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="center">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="11.5">图1 系统总体架构：H5/PC → FastAPI → 业务服务 → 本地 PaddleOCR → MySQL，全部内网运行</span></p>
+        </content>
+      </shape>
+    </data>
+    <note id="bVn">
+      <content>
+        <p>架构：经典分层，AI 只在识别录入环节，其余是确定性业务逻辑；全部组件内网运行，数据不出内网。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pzx">
+    <style>
+      <fill id="fzx">
+        <fillColor color="rgba(250, 247, 242, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="500" height="20" topLeftX="60" topLeftY="40" type="text" id="bPG">
+        <content verticalAlign="top" fontSize="12" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" lineSpacing="multiple:1.4" letterSpacing="1" textAlign="left">
+          <p><span color="rgba(194, 112, 61, 1)" fontSize="12">05 · 功能 FEATURE</span></p>
+        </content>
+      </shape>
+      <shape width="840" height="42" topLeftX="60" topLeftY="62" type="text" id="bPo">
+        <content verticalAlign="top" fontSize="26" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="26">拍照智能识别：本地 OCR，三级置信度</span></strong></p>
+        </content>
+      </shape>
+      <shape width="46" height="4" topLeftX="60" topLeftY="112" presetHandlers="2" type="rect" id="bPJ">
+        <fill>
+          <fillColor color="rgba(194, 112, 61, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <line id="bPA" startX="116" startY="114" endX="900.0006377548426" endY="114">
+        <border color="rgba(210, 200, 188, 1)" width="1"/>
+      </line>
+      <shape width="500" height="18" topLeftX="60" topLeftY="506" type="text" id="bPC">
+        <content verticalAlign="top" fontSize="10" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="10">StreamGear · 直播间设备智能清点解决方案</span></p>
+        </content>
+      </shape>
+      <shape width="40" height="18" topLeftX="860" topLeftY="506" type="text" id="bPs">
+        <content verticalAlign="top" fontSize="10" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="right">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="10">6</span></p>
+        </content>
+      </shape>
+      <shape width="266" height="120" topLeftX="60" topLeftY="146" presetHandlers="10" type="rect" id="bPM">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(214, 206, 194, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="266" height="6" topLeftX="60" topLeftY="146" presetHandlers="0" type="rect" id="bPN">
+        <fill>
+          <fillColor color="rgba(20, 82, 94, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="266" height="28" topLeftX="60" topLeftY="168" type="text" id="bPf">
+        <content verticalAlign="top" fontSize="20" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="20">绿分支</span></strong></p>
+        </content>
+      </shape>
+      <shape width="266" height="20" topLeftX="60" topLeftY="204" type="text" id="bPV">
+        <content verticalAlign="top" fontSize="12.5" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="center">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="12.5">高置信度</span></p>
+        </content>
+      </shape>
+      <shape width="266" height="30" topLeftX="60" topLeftY="228" type="text" id="bPk">
+        <content verticalAlign="top" fontSize="13" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" lineSpacing="multiple:1.4" textAlign="center">
+          <p><span color="rgba(28, 40, 50, 1)" fontSize="13">自动识别、直接建记录</span></p>
+        </content>
+      </shape>
+      <shape width="266" height="120" topLeftX="347" topLeftY="146" presetHandlers="10" type="rect" id="bPL">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(214, 206, 194, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="266" height="6" topLeftX="347" topLeftY="146" presetHandlers="0" type="rect" id="bPY">
+        <fill>
+          <fillColor color="rgba(31, 122, 140, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="266" height="28" topLeftX="347" topLeftY="168" type="text" id="bPb">
+        <content verticalAlign="top" fontSize="20" fontFamily="思源黑体" color="rgba(31, 122, 140, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><strong><span color="rgba(31, 122, 140, 1)" fontSize="20">黄分支</span></strong></p>
+        </content>
+      </shape>
+      <shape width="266" height="20" topLeftX="347" topLeftY="204" type="text" id="bPw">
+        <content verticalAlign="top" fontSize="12.5" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="center">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="12.5">中等置信度</span></p>
+        </content>
+      </shape>
+      <shape width="266" height="30" topLeftX="347" topLeftY="228" type="text" id="bPe">
+        <content verticalAlign="top" fontSize="13" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" lineSpacing="multiple:1.4" textAlign="center">
+          <p><span color="rgba(28, 40, 50, 1)" fontSize="13">人工确认后入库</span></p>
+        </content>
+      </shape>
+      <shape width="266" height="120" topLeftX="634" topLeftY="146" presetHandlers="10" type="rect" id="bPQ">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(214, 206, 194, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="266" height="6" topLeftX="634" topLeftY="146" presetHandlers="0" type="rect" id="bVK">
+        <fill>
+          <fillColor color="rgba(194, 112, 61, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="266" height="28" topLeftX="634" topLeftY="168" type="text" id="bPP">
+        <content verticalAlign="top" fontSize="20" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><strong><span color="rgba(194, 112, 61, 1)" fontSize="20">橙分支</span></strong></p>
+        </content>
+      </shape>
+      <shape width="266" height="20" topLeftX="634" topLeftY="204" type="text" id="bPi">
+        <content verticalAlign="top" fontSize="12.5" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="center">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="12.5">低置信度</span></p>
+        </content>
+      </shape>
+      <shape width="266" height="30" topLeftX="634" topLeftY="228" type="text" id="bPO">
+        <content verticalAlign="top" fontSize="13" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" lineSpacing="multiple:1.4" textAlign="center">
+          <p><span color="rgba(28, 40, 50, 1)" fontSize="13">重拍1次仍失败可手动输入</span></p>
+        </content>
+      </shape>
+      <line id="bPp" startX="60" startY="290" endX="900.0005952378843" endY="290">
+        <border color="rgba(222, 214, 202, 1)" width="1"/>
+      </line>
+      <shape width="20" height="24" topLeftX="72" topLeftY="308" type="text" id="bPv">
+        <content verticalAlign="top" fontSize="16" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(194, 112, 61, 1)" fontSize="16">·</span></strong></p>
+        </content>
+      </shape>
+      <shape width="808" height="28" topLeftX="92" topLeftY="308" type="text" id="bPF">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(28, 40, 50, 1)" fontSize="14">本地 PaddleOCR 离线识别，含文本检测、文本识别、方向分类，支持横竖方向</span></p>
+        </content>
+      </shape>
+      <shape width="20" height="24" topLeftX="72" topLeftY="342" type="text" id="bVZ">
+        <content verticalAlign="top" fontSize="16" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(194, 112, 61, 1)" fontSize="16">·</span></strong></p>
+        </content>
+      </shape>
+      <shape width="808" height="28" topLeftX="92" topLeftY="342" type="text" id="bPz">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(28, 40, 50, 1)" fontSize="14">无标签设备支持无码登记并拍照留证；识别服务启动时后台预热，完成后自动恢复</span></p>
+        </content>
+      </shape>
+    </data>
+    <note id="bPE">
+      <content>
+        <p>拍照识别：本地 OCR 离线运行，按置信度分绿黄橙三级；低置信重拍一次仍失败可手动，无码设备可登记。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pzP">
+    <style>
+      <fill id="fzP">
+        <fillColor color="rgba(250, 247, 242, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="500" height="20" topLeftX="60" topLeftY="40" type="text" id="bPu">
+        <content verticalAlign="top" fontSize="12" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" lineSpacing="multiple:1.4" letterSpacing="1" textAlign="left">
+          <p><span color="rgba(194, 112, 61, 1)" fontSize="12">05 · 功能 FEATURE</span></p>
+        </content>
+      </shape>
+      <shape width="840" height="42" topLeftX="60" topLeftY="62" type="text" id="bPt">
+        <content verticalAlign="top" fontSize="26" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="26">颜色分区认领与设备三级查重</span></strong></p>
+        </content>
+      </shape>
+      <shape width="46" height="4" topLeftX="60" topLeftY="112" presetHandlers="2" type="rect" id="bPK">
+        <fill>
+          <fillColor color="rgba(194, 112, 61, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <line id="bPX" startX="116" startY="114" endX="900.0006377548426" endY="114">
+        <border color="rgba(210, 200, 188, 1)" width="1"/>
+      </line>
+      <shape width="500" height="18" topLeftX="60" topLeftY="506" type="text" id="bPh">
+        <content verticalAlign="top" fontSize="10" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="10">StreamGear · 直播间设备智能清点解决方案</span></p>
+        </content>
+      </shape>
+      <shape width="40" height="18" topLeftX="860" topLeftY="506" type="text" id="bPc">
+        <content verticalAlign="top" fontSize="10" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="right">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="10">7</span></p>
+        </content>
+      </shape>
+      <shape width="408" height="230" topLeftX="60" topLeftY="140" presetHandlers="10" type="rect" id="bPB">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(214, 206, 194, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="408" height="6" topLeftX="60" topLeftY="140" presetHandlers="0" type="rect" id="bPU">
+        <fill>
+          <fillColor color="rgba(31, 122, 140, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="408" height="28" topLeftX="60" topLeftY="164" type="text" id="bPj">
+        <content verticalAlign="top" fontSize="19" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="19">颜色分区认领</span></strong></p>
+        </content>
+      </shape>
+      <shape width="16" height="24" topLeftX="86" topLeftY="208" type="text" id="bPm">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(194, 112, 61, 1)" fontSize="14">·</span></strong></p>
+        </content>
+      </shape>
+      <shape width="340" height="28" topLeftX="106" topLeftY="208" type="text" id="bPg">
+        <content verticalAlign="top" fontSize="13.5" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(28, 40, 50, 1)" fontSize="13.5">按颜色/区域认领房间，责任到人</span></p>
+        </content>
+      </shape>
+      <shape width="16" height="24" topLeftX="86" topLeftY="244" type="text" id="bPq">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(194, 112, 61, 1)" fontSize="14">·</span></strong></p>
+        </content>
+      </shape>
+      <shape width="340" height="28" topLeftX="106" topLeftY="244" type="text" id="bPy">
+        <content verticalAlign="top" fontSize="13.5" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(28, 40, 50, 1)" fontSize="13.5">避免多人重复盘点或无人负责</span></p>
+        </content>
+      </shape>
+      <shape width="16" height="24" topLeftX="86" topLeftY="280" type="text" id="bPW">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(194, 112, 61, 1)" fontSize="14">·</span></strong></p>
+        </content>
+      </shape>
+      <shape width="340" height="28" topLeftX="106" topLeftY="280" type="text" id="bPI">
+        <content verticalAlign="top" fontSize="13.5" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(28, 40, 50, 1)" fontSize="13.5">认领状态后台与看板实时可见</span></p>
+        </content>
+      </shape>
+      <shape width="16" height="24" topLeftX="86" topLeftY="316" type="text" id="bPD">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(194, 112, 61, 1)" fontSize="14">·</span></strong></p>
+        </content>
+      </shape>
+      <shape width="340" height="28" topLeftX="106" topLeftY="316" type="text" id="bPd">
+        <content verticalAlign="top" fontSize="13.5" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(28, 40, 50, 1)" fontSize="13.5">管理者据此掌握人员分工</span></p>
+        </content>
+      </shape>
+      <shape width="408" height="230" topLeftX="492" topLeftY="140" presetHandlers="10" type="rect" id="bPx">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(214, 206, 194, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="408" height="6" topLeftX="492" topLeftY="140" presetHandlers="0" type="rect" id="bzV">
+        <fill>
+          <fillColor color="rgba(194, 112, 61, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="408" height="28" topLeftX="492" topLeftY="164" type="text" id="bPr">
+        <content verticalAlign="top" fontSize="19" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="19">设备三级查重</span></strong></p>
+        </content>
+      </shape>
+      <shape width="30" height="24" topLeftX="518" topLeftY="208" type="text" id="bPn">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(194, 112, 61, 1)" fontSize="14">01</span></strong></p>
+        </content>
+      </shape>
+      <shape width="330" height="28" topLeftX="552" topLeftY="208" type="text" id="bPl">
+        <content verticalAlign="top" fontSize="13.5" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(28, 40, 50, 1)" fontSize="13.5">同批次内查重</span></p>
+        </content>
+      </shape>
+      <shape width="30" height="24" topLeftX="518" topLeftY="244" type="text" id="bPH">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(194, 112, 61, 1)" fontSize="14">02</span></strong></p>
+        </content>
+      </shape>
+      <shape width="330" height="28" topLeftX="552" topLeftY="244" type="text" id="bzA">
+        <content verticalAlign="top" fontSize="13.5" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(28, 40, 50, 1)" fontSize="13.5">跨批次查重</span></p>
+        </content>
+      </shape>
+      <shape width="30" height="24" topLeftX="518" topLeftY="280" type="text" id="bPR">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(194, 112, 61, 1)" fontSize="14">03</span></strong></p>
+        </content>
+      </shape>
+      <shape width="330" height="28" topLeftX="552" topLeftY="280" type="text" id="bPa">
+        <content verticalAlign="top" fontSize="13.5" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(28, 40, 50, 1)" fontSize="13.5">跨房间查重</span></p>
+        </content>
+      </shape>
+      <shape width="30" height="24" topLeftX="518" topLeftY="316" type="text" id="bPT">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(194, 112, 61, 1)" fontSize="14">04</span></strong></p>
+        </content>
+      </shape>
+      <shape width="330" height="28" topLeftX="552" topLeftY="316" type="text" id="bPZ">
+        <content verticalAlign="top" fontSize="13.5" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(28, 40, 50, 1)" fontSize="13.5">命中重复进入待办、按规则处理</span></p>
+        </content>
+      </shape>
+    </data>
+    <note id="bPS">
+      <content>
+        <p>认领解决责任到人，三级查重从源头避免重复登记，重复设备进入待办处理。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pzo">
+    <style>
+      <fill id="fzo">
+        <fillColor color="rgba(250, 247, 242, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="500" height="20" topLeftX="60" topLeftY="40" type="text" id="bVx">
+        <content verticalAlign="top" fontSize="12" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" lineSpacing="multiple:1.4" letterSpacing="1" textAlign="left">
+          <p><span color="rgba(194, 112, 61, 1)" fontSize="12">05 · 功能 FEATURE</span></p>
+        </content>
+      </shape>
+      <shape width="840" height="42" topLeftX="60" topLeftY="62" type="text" id="bVB">
+        <content verticalAlign="top" fontSize="26" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="26">批次与房间管理：删除范围由操作者选择</span></strong></p>
+        </content>
+      </shape>
+      <shape width="46" height="4" topLeftX="60" topLeftY="112" presetHandlers="2" type="rect" id="bVl">
+        <fill>
+          <fillColor color="rgba(194, 112, 61, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <line id="bVT" startX="116" startY="114" endX="900.0006377548426" endY="114">
+        <border color="rgba(210, 200, 188, 1)" width="1"/>
+      </line>
+      <shape width="500" height="18" topLeftX="60" topLeftY="506" type="text" id="bVH">
+        <content verticalAlign="top" fontSize="10" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="10">StreamGear · 直播间设备智能清点解决方案</span></p>
+        </content>
+      </shape>
+      <shape width="40" height="18" topLeftX="860" topLeftY="506" type="text" id="bVm">
+        <content verticalAlign="top" fontSize="10" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="right">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="10">8</span></p>
+        </content>
+      </shape>
+      <shape width="840" height="24" topLeftX="60" topLeftY="138" type="text" id="bVg">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(28, 40, 50, 1)" fontSize="14">支持集中盘点与日常盘点；房间可启用、停用，删除时先评估影响面再选择范围</span></p>
+        </content>
+      </shape>
+      <shape width="408" height="210" topLeftX="60" topLeftY="178" presetHandlers="10" type="rect" id="bVW">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(214, 206, 194, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="408" height="6" topLeftX="60" topLeftY="178" presetHandlers="0" type="rect" id="bVt">
+        <fill>
+          <fillColor color="rgba(31, 122, 140, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="408" height="28" topLeftX="60" topLeftY="202" type="text" id="bVq">
+        <content verticalAlign="top" fontSize="19" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="19">仅当前批次</span></strong></p>
+        </content>
+      </shape>
+      <shape width="368" height="90" topLeftX="80" topLeftY="246" type="text" id="bVa">
+        <content verticalAlign="top" fontSize="13.5" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" textAlign="center">
+          <p><span color="rgba(28, 40, 50, 1)" fontSize="13.5">仅清除该房间在当前批次的记录与认领，房间保留、仍启用，其他批次数据完全不受影响，适合本批次错拍、错认。</span></p>
+        </content>
+      </shape>
+      <shape width="408" height="210" topLeftX="492" topLeftY="178" presetHandlers="10" type="rect" id="bVd">
+        <fill>
+          <fillColor color="rgba(253, 246, 240, 1)"/>
+        </fill>
+        <border color="rgba(221, 181, 154, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="408" height="6" topLeftX="492" topLeftY="178" presetHandlers="0" type="rect" id="bVc">
+        <fill>
+          <fillColor color="rgba(194, 112, 61, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="408" height="28" topLeftX="492" topLeftY="202" type="text" id="bVI">
+        <content verticalAlign="top" fontSize="19" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><strong><span color="rgba(194, 112, 61, 1)" fontSize="19">全部历史</span></strong></p>
+        </content>
+      </shape>
+      <shape width="368" height="90" topLeftX="512" topLeftY="246" type="text" id="bVu">
+        <content verticalAlign="top" fontSize="13.5" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" textAlign="center">
+          <p><span color="rgba(28, 40, 50, 1)" fontSize="13.5">清空所有批次的记录与认领并软删房间，从各端消失，之后可同名重建；软删可在数据库内恢复，不删照片。</span></p>
+        </content>
+      </shape>
+    </data>
+    <note id="bVj">
+      <content>
+        <p>房间强删：操作者自选范围，仅当前批次保留房间，全部历史软删并可同名重建，全程可恢复、不删照片。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pzR">
+    <style>
+      <fill id="fzR">
+        <fillColor color="rgba(250, 247, 242, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="500" height="20" topLeftX="60" topLeftY="40" type="text" id="bzi">
+        <content verticalAlign="top" fontSize="12" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" lineSpacing="multiple:1.4" letterSpacing="1" textAlign="left">
+          <p><span color="rgba(194, 112, 61, 1)" fontSize="12">05 · 功能 FEATURE</span></p>
+        </content>
+      </shape>
+      <shape width="840" height="42" topLeftX="60" topLeftY="62" type="text" id="bzO">
+        <content verticalAlign="top" fontSize="26" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="26">待办、台账、看板与催办</span></strong></p>
+        </content>
+      </shape>
+      <shape width="46" height="4" topLeftX="60" topLeftY="112" presetHandlers="2" type="rect" id="bzp">
+        <fill>
+          <fillColor color="rgba(194, 112, 61, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <line id="bzv" startX="116" startY="114" endX="900.0006377548426" endY="114">
+        <border color="rgba(210, 200, 188, 1)" width="1"/>
+      </line>
+      <shape width="500" height="18" topLeftX="60" topLeftY="506" type="text" id="bzF">
+        <content verticalAlign="top" fontSize="10" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="10">StreamGear · 直播间设备智能清点解决方案</span></p>
+        </content>
+      </shape>
+      <shape width="40" height="18" topLeftX="860" topLeftY="506" type="text" id="bzP">
+        <content verticalAlign="top" fontSize="10" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="right">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="10">9</span></p>
+        </content>
+      </shape>
+      <shape width="412" height="104" topLeftX="60" topLeftY="146" presetHandlers="10" type="rect" id="bzL">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(214, 206, 194, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="5" height="104" topLeftX="60" topLeftY="146" presetHandlers="0" type="rect" id="bzY">
+        <fill>
+          <fillColor color="rgba(31, 122, 140, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="372" height="26" topLeftX="84" topLeftY="166" type="text" id="bzb">
+        <content verticalAlign="top" fontSize="17" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="17">待办工作台</span></strong></p>
+        </content>
+      </shape>
+      <shape width="368" height="44" topLeftX="84" topLeftY="198" type="text" id="bzw">
+        <content verticalAlign="top" fontSize="13" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="13">未提交、无码、重复、损坏等异常自动归集，集中可跟踪</span></p>
+        </content>
+      </shape>
+      <shape width="412" height="104" topLeftX="488" topLeftY="146" presetHandlers="10" type="rect" id="bze">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(214, 206, 194, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="5" height="104" topLeftX="488" topLeftY="146" presetHandlers="0" type="rect" id="bzk">
+        <fill>
+          <fillColor color="rgba(31, 122, 140, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="372" height="26" topLeftX="512" topLeftY="166" type="text" id="bzs">
+        <content verticalAlign="top" fontSize="17" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="17">设备台账</span></strong></p>
+        </content>
+      </shape>
+      <shape width="368" height="44" topLeftX="512" topLeftY="198" type="text" id="bzM">
+        <content verticalAlign="top" fontSize="13" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="13">按编号跨批次返回最新记录，支持检索与长期对账</span></p>
+        </content>
+      </shape>
+      <shape width="412" height="104" topLeftX="60" topLeftY="264" presetHandlers="10" type="rect" id="bzN">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(214, 206, 194, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="5" height="104" topLeftX="60" topLeftY="264" presetHandlers="0" type="rect" id="bzf">
+        <fill>
+          <fillColor color="rgba(31, 122, 140, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="372" height="26" topLeftX="84" topLeftY="284" type="text" id="bzC">
+        <content verticalAlign="top" fontSize="17" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="17">看板</span></strong></p>
+        </content>
+      </shape>
+      <shape width="368" height="44" topLeftX="84" topLeftY="316" type="text" id="bzE">
+        <content verticalAlign="top" fontSize="13" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="13">批次、房间进度可视化，完成情况一目了然</span></p>
+        </content>
+      </shape>
+      <shape width="412" height="104" topLeftX="488" topLeftY="264" presetHandlers="10" type="rect" id="bzG">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(214, 206, 194, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="5" height="104" topLeftX="488" topLeftY="264" presetHandlers="0" type="rect" id="bzo">
+        <fill>
+          <fillColor color="rgba(31, 122, 140, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="372" height="26" topLeftX="512" topLeftY="284" type="text" id="bzJ">
+        <content verticalAlign="top" fontSize="17" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="17">催办</span></strong></p>
+        </content>
+      </shape>
+      <shape width="368" height="44" topLeftX="512" topLeftY="316" type="text" id="bzQ">
+        <content verticalAlign="top" fontSize="13" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="13">对未完成项一键生成催办内容，仅生成不自动发送</span></p>
+        </content>
+      </shape>
+    </data>
+    <note id="bzz">
+      <content>
+        <p>管理闭环：待办归集异常、台账跨批可查、看板看进度、催办只生成不发送。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pzv">
+    <style>
+      <fill id="fzv">
+        <fillColor color="rgba(250, 247, 242, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="500" height="20" topLeftX="60" topLeftY="40" type="text" id="bzu">
+        <content verticalAlign="top" fontSize="12" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" lineSpacing="multiple:1.4" letterSpacing="1" textAlign="left">
+          <p><span color="rgba(194, 112, 61, 1)" fontSize="12">06 · 部署 DEPLOYMENT</span></p>
+        </content>
+      </shape>
+      <shape width="840" height="42" topLeftX="60" topLeftY="62" type="text" id="bzg">
+        <content verticalAlign="top" fontSize="26" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="26">私有化本地部署：安全、离线、可恢复</span></strong></p>
+        </content>
+      </shape>
+      <shape width="46" height="4" topLeftX="60" topLeftY="112" presetHandlers="2" type="rect" id="bzT">
+        <fill>
+          <fillColor color="rgba(194, 112, 61, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <line id="bzq" startX="116" startY="114" endX="900.0006377548426" endY="114">
+        <border color="rgba(210, 200, 188, 1)" width="1"/>
+      </line>
+      <shape width="500" height="18" topLeftX="60" topLeftY="506" type="text" id="bzR">
+        <content verticalAlign="top" fontSize="10" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="10">StreamGear · 直播间设备智能清点解决方案</span></p>
+        </content>
+      </shape>
+      <shape width="40" height="18" topLeftX="860" topLeftY="506" type="text" id="bza">
+        <content verticalAlign="top" fontSize="10" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="right">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="10">10</span></p>
+        </content>
+      </shape>
+      <shape width="840" height="74" topLeftX="60" topLeftY="140" presetHandlers="10" type="rect" id="bzl">
+        <fill>
+          <fillColor color="rgba(16, 42, 48, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="800" height="44" topLeftX="84" topLeftY="156" type="text" id="bzj">
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(255, 255, 255, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(255, 255, 255, 1)" fontSize="16">全部组件部署在公司内网一台普通 PC，CPU 运行、无需 GPU，终端通过内网访问</span></strong></p>
+        </content>
+      </shape>
+      <shape width="202" height="150" topLeftX="60" topLeftY="238" presetHandlers="10" type="rect" id="bzH">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(214, 206, 194, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="202" height="5" topLeftX="60" topLeftY="238" presetHandlers="0" type="rect" id="bzm">
+        <fill>
+          <fillColor color="rgba(31, 122, 140, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="202" height="26" topLeftX="60" topLeftY="262" type="text" id="bzy">
+        <content verticalAlign="top" fontSize="16" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="16">内网单机</span></strong></p>
+        </content>
+      </shape>
+      <shape width="174" height="80" topLeftX="74" topLeftY="298" type="text" id="bzr">
+        <content verticalAlign="top" fontSize="12.5" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" textAlign="center">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="12.5">H5/PC、后端、数据库、模型、照片全部本地</span></p>
+        </content>
+      </shape>
+      <shape width="202" height="150" topLeftX="272.6" topLeftY="238" presetHandlers="10" type="rect" id="bzU">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(214, 206, 194, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="202" height="5" topLeftX="272.6" topLeftY="238" presetHandlers="0" type="rect" id="bzd">
+        <fill>
+          <fillColor color="rgba(31, 122, 140, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="202" height="26" topLeftX="272.6" topLeftY="262" type="text" id="bzc">
+        <content verticalAlign="top" fontSize="16" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="16">离线可用</span></strong></p>
+        </content>
+      </shape>
+      <shape width="174" height="80" topLeftX="286.6" topLeftY="298" type="text" id="bzx">
+        <content verticalAlign="top" fontSize="12.5" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" textAlign="center">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="12.5">OCR 模型预置，运行中不联网、不触发下载</span></p>
+        </content>
+      </shape>
+      <shape width="202" height="150" topLeftX="485.2" topLeftY="238" presetHandlers="10" type="rect" id="bzB">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(214, 206, 194, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="202" height="5" topLeftX="485.2" topLeftY="238" presetHandlers="0" type="rect" id="bzX">
+        <fill>
+          <fillColor color="rgba(31, 122, 140, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="202" height="26" topLeftX="485.2" topLeftY="262" type="text" id="bzn">
+        <content verticalAlign="top" fontSize="16" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="16">数据安全</span></strong></p>
+        </content>
+      </shape>
+      <shape width="174" height="80" topLeftX="499.2" topLeftY="298" type="text" id="bzh">
+        <content verticalAlign="top" fontSize="12.5" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" textAlign="center">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="12.5">MySQL 与照片本地存储，数据不出内网</span></p>
+        </content>
+      </shape>
+      <shape width="202" height="150" topLeftX="697.8" topLeftY="238" presetHandlers="10" type="rect" id="bzW">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(214, 206, 194, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="202" height="5" topLeftX="697.8" topLeftY="238" presetHandlers="0" type="rect" id="bzt">
+        <fill>
+          <fillColor color="rgba(31, 122, 140, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="202" height="26" topLeftX="697.8" topLeftY="262" type="text" id="bzI">
+        <content verticalAlign="top" fontSize="16" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="16">备份恢复</span></strong></p>
+        </content>
+      </shape>
+      <shape width="174" height="80" topLeftX="711.8" topLeftY="298" type="text" id="bzS">
+        <content verticalAlign="top" fontSize="12.5" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" textAlign="center">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="12.5">支持数据库与文件备份，软删数据可恢复</span></p>
+        </content>
+      </shape>
+    </data>
+    <note id="bzD">
+      <content>
+        <p>私有化是重点：内网单机、离线可用、数据不出内网、可备份恢复，满足设备资产数据安全要求。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pzH">
+    <style>
+      <fill id="fzH">
+        <fillColor color="rgba(250, 247, 242, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="500" height="20" topLeftX="60" topLeftY="40" type="text" id="bCS">
+        <content verticalAlign="top" fontSize="12" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" lineSpacing="multiple:1.4" letterSpacing="1" textAlign="left">
+          <p><span color="rgba(194, 112, 61, 1)" fontSize="12">07 · 价值 VALUE</span></p>
+        </content>
+      </shape>
+      <shape width="840" height="42" topLeftX="60" topLeftY="62" type="text" id="bCk">
+        <content verticalAlign="top" fontSize="26" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="26">应用价值与预期成效（数值需实测）</span></strong></p>
+        </content>
+      </shape>
+      <shape width="46" height="4" topLeftX="60" topLeftY="112" presetHandlers="2" type="rect" id="bCG">
+        <fill>
+          <fillColor color="rgba(194, 112, 61, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <line id="bCf" startX="116" startY="114" endX="900.0006377548426" endY="114">
+        <border color="rgba(210, 200, 188, 1)" width="1"/>
+      </line>
+      <shape width="500" height="18" topLeftX="60" topLeftY="506" type="text" id="bCn">
+        <content verticalAlign="top" fontSize="10" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="10">StreamGear · 直播间设备智能清点解决方案</span></p>
+        </content>
+      </shape>
+      <shape width="40" height="18" topLeftX="860" topLeftY="506" type="text" id="bCC">
+        <content verticalAlign="top" fontSize="10" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="right">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="10">11</span></p>
+        </content>
+      </shape>
+      <table id="bCi" width="840" height="204" topLeftX="60" topLeftY="146">
+        <colgroup>
+          <col span="1" width="170"/>
+          <col span="1" width="180"/>
+          <col span="1" width="200"/>
+          <col span="1" width="290"/>
+        </colgroup>
+        <tr height="34">
+          <td id="bCJ">
+            <fill>
+              <fillColor color="rgba(20, 82, 94, 1)"/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(255, 255, 255, 1)" bold="true">
+              <p>指标</p>
+            </content>
+          </td>
+          <td id="bCr">
+            <fill>
+              <fillColor color="rgba(20, 82, 94, 1)"/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(255, 255, 255, 1)" bold="true">
+              <p>现状</p>
+            </content>
+          </td>
+          <td id="bzZ">
+            <fill>
+              <fillColor color="rgba(20, 82, 94, 1)"/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(255, 255, 255, 1)" bold="true">
+              <p>使用系统后</p>
+            </content>
+          </td>
+          <td id="bCL">
+            <fill>
+              <fillColor color="rgba(20, 82, 94, 1)"/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(255, 255, 255, 1)" bold="true">
+              <p>说明</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="34">
+          <td id="bCb">
+            <fill>
+              <fillColor/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" bold="false">
+              <p>单台录入耗时</p>
+            </content>
+          </td>
+          <td id="bCF">
+            <fill>
+              <fillColor/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" bold="false">
+              <p>【待填/需实测】</p>
+            </content>
+          </td>
+          <td id="bzK">
+            <fill>
+              <fillColor color="rgba(253, 246, 240, 1)"/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" bold="false">
+              <p>【待填/需实测】</p>
+            </content>
+          </td>
+          <td id="bCs">
+            <fill>
+              <fillColor/>
+            </fill>
+            <content fontSize="11" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" bold="false" textAlign="left">
+              <p>拍照识别 vs 手工抄写</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="34">
+          <td id="bCN">
+            <fill>
+              <fillColor/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" bold="false">
+              <p>整体盘点耗时</p>
+            </content>
+          </td>
+          <td id="bCe">
+            <fill>
+              <fillColor/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" bold="false">
+              <p>【待填/需实测】</p>
+            </content>
+          </td>
+          <td id="bCD">
+            <fill>
+              <fillColor color="rgba(253, 246, 240, 1)"/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" bold="false">
+              <p>【待填/需实测】</p>
+            </content>
+          </td>
+          <td id="bCV">
+            <fill>
+              <fillColor/>
+            </fill>
+            <content fontSize="11" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" bold="false" textAlign="left">
+              <p>同规模、同人数对比</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="34">
+          <td id="bCE">
+            <fill>
+              <fillColor/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" bold="false">
+              <p>漏盘/重复率</p>
+            </content>
+          </td>
+          <td id="bCo">
+            <fill>
+              <fillColor/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" bold="false">
+              <p>【待填/需实测】</p>
+            </content>
+          </td>
+          <td id="bCX">
+            <fill>
+              <fillColor color="rgba(253, 246, 240, 1)"/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" bold="false">
+              <p>【待填/需实测】</p>
+            </content>
+          </td>
+          <td id="bCA">
+            <fill>
+              <fillColor/>
+            </fill>
+            <content fontSize="11" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" bold="false" textAlign="left">
+              <p>三级查重后统计</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="34">
+          <td id="bCO">
+            <fill>
+              <fillColor/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" bold="false">
+              <p>识别准确率</p>
+            </content>
+          </td>
+          <td id="bCv">
+            <fill>
+              <fillColor/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" bold="false">
+              <p>—</p>
+            </content>
+          </td>
+          <td id="bCQ">
+            <fill>
+              <fillColor color="rgba(253, 246, 240, 1)"/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" bold="false">
+              <p>【待填/需实测】</p>
+            </content>
+          </td>
+          <td id="bCz">
+            <fill>
+              <fillColor/>
+            </fill>
+            <content fontSize="11" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" bold="false" textAlign="left">
+              <p>按真实标签样本统计</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="34">
+          <td id="bCY">
+            <fill>
+              <fillColor/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" bold="false">
+              <p>结果可追溯率</p>
+            </content>
+          </td>
+          <td id="bCw">
+            <fill>
+              <fillColor/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" bold="false">
+              <p>【待填/需实测】</p>
+            </content>
+          </td>
+          <td id="bCR">
+            <fill>
+              <fillColor color="rgba(253, 246, 240, 1)"/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" bold="false">
+              <p>100%（设计目标）</p>
+            </content>
+          </td>
+          <td id="bCP">
+            <fill>
+              <fillColor/>
+            </fill>
+            <content fontSize="11" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" bold="false" textAlign="left">
+              <p>记录、照片、操作留痕</p>
+            </content>
+          </td>
+        </tr>
+      </table>
+      <shape width="840" height="24" topLeftX="60" topLeftY="370" type="text" id="bCp">
+        <content verticalAlign="top" fontSize="12.5" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="12.5">说明：本方案不提供未经实测的数值，所有量化指标在真实环境测试后填写</span></p>
+        </content>
+      </shape>
+    </data>
+    <note id="bCM">
+      <content>
+        <p>价值页：所有数字先用占位符，绝不编造，实测后再填；可追溯率是设计目标100%。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pzb">
+    <style>
+      <fill id="fzb">
+        <fillColor color="rgba(250, 247, 242, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="500" height="20" topLeftX="60" topLeftY="40" type="text" id="bkN">
+        <content verticalAlign="top" fontSize="12" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" lineSpacing="multiple:1.4" letterSpacing="1" textAlign="left">
+          <p><span color="rgba(194, 112, 61, 1)" fontSize="12">08 · 交付 DELIVERY</span></p>
+        </content>
+      </shape>
+      <shape width="840" height="42" topLeftX="60" topLeftY="62" type="text" id="bkf">
+        <content verticalAlign="top" fontSize="26" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="26">实施与交付计划</span></strong></p>
+        </content>
+      </shape>
+      <shape width="46" height="4" topLeftX="60" topLeftY="112" presetHandlers="2" type="rect" id="bkX">
+        <fill>
+          <fillColor color="rgba(194, 112, 61, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <line id="bkn" startX="116" startY="114" endX="900.0006377548426" endY="114">
+        <border color="rgba(210, 200, 188, 1)" width="1"/>
+      </line>
+      <shape width="500" height="18" topLeftX="60" topLeftY="506" type="text" id="bkh">
+        <content verticalAlign="top" fontSize="10" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="10">StreamGear · 直播间设备智能清点解决方案</span></p>
+        </content>
+      </shape>
+      <shape width="40" height="18" topLeftX="860" topLeftY="506" type="text" id="bkd">
+        <content verticalAlign="top" fontSize="10" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="right">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="10">12</span></p>
+        </content>
+      </shape>
+      <table id="bkM" width="840" height="222" topLeftX="60" topLeftY="146">
+        <colgroup>
+          <col span="1" width="150"/>
+          <col span="1" width="440"/>
+          <col span="1" width="250"/>
+        </colgroup>
+        <tr height="32">
+          <td id="bke">
+            <fill>
+              <fillColor color="rgba(20, 82, 94, 1)"/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(255, 255, 255, 1)" bold="true">
+              <p>阶段</p>
+            </content>
+          </td>
+          <td id="bkS">
+            <fill>
+              <fillColor color="rgba(20, 82, 94, 1)"/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(255, 255, 255, 1)" bold="true">
+              <p>主要工作</p>
+            </content>
+          </td>
+          <td id="bkD">
+            <fill>
+              <fillColor color="rgba(20, 82, 94, 1)"/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(255, 255, 255, 1)" bold="true">
+              <p>交付物</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="38">
+          <td id="bku">
+            <fill>
+              <fillColor/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" bold="false">
+              <p>环境准备</p>
+            </content>
+          </td>
+          <td id="bkO">
+            <fill>
+              <fillColor/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" bold="false" textAlign="left">
+              <p>内网 PC/服务器、MySQL 与运行环境部署</p>
+            </content>
+          </td>
+          <td id="bkb">
+            <fill>
+              <fillColor/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" bold="false" textAlign="left">
+              <p>可运行环境</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="38">
+          <td id="bkp">
+            <fill>
+              <fillColor/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" bold="false">
+              <p>系统部署</p>
+            </content>
+          </td>
+          <td id="bkv">
+            <fill>
+              <fillColor/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" bold="false" textAlign="left">
+              <p>部署后端、前端与本地 OCR 模型，断网验收</p>
+            </content>
+          </td>
+          <td id="bkF">
+            <fill>
+              <fillColor/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" bold="false" textAlign="left">
+              <p>部署完成的系统</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="38">
+          <td id="bkR">
+            <fill>
+              <fillColor/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" bold="false">
+              <p>数据初始化</p>
+            </content>
+          </td>
+          <td id="bky">
+            <fill>
+              <fillColor/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" bold="false" textAlign="left">
+              <p>配置房间、设备类型字典与人员分工</p>
+            </content>
+          </td>
+          <td id="bka">
+            <fill>
+              <fillColor/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" bold="false" textAlign="left">
+              <p>基础数据</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="38">
+          <td id="bko">
+            <fill>
+              <fillColor/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" bold="false">
+              <p>培训与试运行</p>
+            </content>
+          </td>
+          <td id="bkJ">
+            <fill>
+              <fillColor/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" bold="false" textAlign="left">
+              <p>操作培训、小范围试运行、问题修正</p>
+            </content>
+          </td>
+          <td id="bkQ">
+            <fill>
+              <fillColor/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" bold="false" textAlign="left">
+              <p>试运行报告</p>
+            </content>
+          </td>
+        </tr>
+        <tr height="38">
+          <td id="bkr">
+            <fill>
+              <fillColor/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" bold="false">
+              <p>正式盘点验收</p>
+            </content>
+          </td>
+          <td id="bkU">
+            <fill>
+              <fillColor/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" bold="false" textAlign="left">
+              <p>正式盘点、结果核对、项目验收</p>
+            </content>
+          </td>
+          <td id="bkl">
+            <fill>
+              <fillColor/>
+            </fill>
+            <content fontSize="11.5" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" bold="false" textAlign="left">
+              <p>验收报告与台账</p>
+            </content>
+          </td>
+        </tr>
+      </table>
+      <shape width="840" height="24" topLeftX="60" topLeftY="386" type="text" id="bkw">
+        <content verticalAlign="top" fontSize="13" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="13">提供一键启动脚本，部署与初始化流程简单，无需专业运维</span></p>
+        </content>
+      </shape>
+    </data>
+    <note id="bkG">
+      <content>
+        <p>交付计划：环境准备、系统部署、数据初始化、培训试运行、正式验收，五步落地，一键启动降低运维门槛。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pzn">
+    <style>
+      <fill id="fzn">
+        <fillColor color="rgba(250, 247, 242, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="500" height="20" topLeftX="60" topLeftY="40" type="text" id="bCH">
+        <content verticalAlign="top" fontSize="12" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" lineSpacing="multiple:1.4" letterSpacing="1" textAlign="left">
+          <p><span color="rgba(194, 112, 61, 1)" fontSize="12">09 · 亮点 HIGHLIGHT</span></p>
+        </content>
+      </shape>
+      <shape width="840" height="42" topLeftX="60" topLeftY="62" type="text" id="bkP">
+        <content verticalAlign="top" fontSize="26" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="26">多 Agent 协作：本人独立交付完整系统</span></strong></p>
+        </content>
+      </shape>
+      <shape width="46" height="4" topLeftX="60" topLeftY="112" presetHandlers="2" type="rect" id="bkY">
+        <fill>
+          <fillColor color="rgba(194, 112, 61, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <line id="bCa" startX="116" startY="114" endX="900.0006377548426" endY="114">
+        <border color="rgba(210, 200, 188, 1)" width="1"/>
+      </line>
+      <shape width="500" height="18" topLeftX="60" topLeftY="506" type="text" id="bCT">
+        <content verticalAlign="top" fontSize="10" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="10">StreamGear · 直播间设备智能清点解决方案</span></p>
+        </content>
+      </shape>
+      <shape width="40" height="18" topLeftX="860" topLeftY="506" type="text" id="bkV">
+        <content verticalAlign="top" fontSize="10" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" lineSpacing="multiple:1.4" textAlign="right">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="10">13</span></p>
+        </content>
+      </shape>
+      <shape width="200" height="150" topLeftX="60" topLeftY="158" presetHandlers="10" type="rect" id="bks">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(214, 206, 194, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="200" height="5" topLeftX="60" topLeftY="158" presetHandlers="0" type="rect" id="bCu">
+        <fill>
+          <fillColor color="rgba(194, 112, 61, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="200" height="26" topLeftX="60" topLeftY="180" type="text" id="bCt">
+        <content verticalAlign="top" fontSize="16" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><strong><span color="rgba(194, 112, 61, 1)" fontSize="16">01</span></strong></p>
+        </content>
+      </shape>
+      <shape width="176" height="26" topLeftX="72" topLeftY="210" type="text" id="bkA">
+        <content verticalAlign="top" fontSize="15" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="15">需求与决策</span></strong></p>
+        </content>
+      </shape>
+      <shape width="172" height="60" topLeftX="74" topLeftY="242" type="text" id="bkE">
+        <content verticalAlign="top" fontSize="12" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" textAlign="center" wrap="false">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="12">梳理痛点与口径</span></p>
+        </content>
+      </shape>
+      <shape width="12" height="24" topLeftX="261" topLeftY="224" type="text" id="bCh">
+        <content verticalAlign="top" fontSize="18" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><strong><span color="rgba(194, 112, 61, 1)" fontSize="18">→</span></strong></p>
+        </content>
+      </shape>
+      <shape width="200" height="150" topLeftX="273" topLeftY="158" presetHandlers="10" type="rect" id="bCc">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(214, 206, 194, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="200" height="5" topLeftX="273" topLeftY="158" presetHandlers="0" type="rect" id="bCZ">
+        <fill>
+          <fillColor color="rgba(194, 112, 61, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="200" height="26" topLeftX="273" topLeftY="180" type="text" id="bki">
+        <content verticalAlign="top" fontSize="16" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><strong><span color="rgba(194, 112, 61, 1)" fontSize="16">02</span></strong></p>
+        </content>
+      </shape>
+      <shape width="176" height="26" topLeftX="285" topLeftY="210" type="text" id="bCU">
+        <content verticalAlign="top" fontSize="15" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="15">任务拆解</span></strong></p>
+        </content>
+      </shape>
+      <shape width="172" height="60" topLeftX="287" topLeftY="242" type="text" id="bCj">
+        <content verticalAlign="top" fontSize="12" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" textAlign="center" wrap="false">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="12">生成任务与提示词</span></p>
+        </content>
+      </shape>
+      <shape width="12" height="24" topLeftX="474" topLeftY="224" type="text" id="bCK">
+        <content verticalAlign="top" fontSize="18" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><strong><span color="rgba(194, 112, 61, 1)" fontSize="18">→</span></strong></p>
+        </content>
+      </shape>
+      <shape width="200" height="150" topLeftX="486" topLeftY="158" presetHandlers="10" type="rect" id="bkL">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(214, 206, 194, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="200" height="5" topLeftX="486" topLeftY="158" presetHandlers="0" type="rect" id="bCy">
+        <fill>
+          <fillColor color="rgba(194, 112, 61, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="200" height="26" topLeftX="486" topLeftY="180" type="text" id="bCg">
+        <content verticalAlign="top" fontSize="16" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><strong><span color="rgba(194, 112, 61, 1)" fontSize="16">03</span></strong></p>
+        </content>
+      </shape>
+      <shape width="176" height="26" topLeftX="498" topLeftY="210" type="text" id="bCq">
+        <content verticalAlign="top" fontSize="15" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="15">多 Agent 分工</span></strong></p>
+        </content>
+      </shape>
+      <shape width="172" height="60" topLeftX="500" topLeftY="242" type="text" id="bCB">
+        <content verticalAlign="top" fontSize="12" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" textAlign="center" wrap="false">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="12">后端前端架构分工</span></p>
+        </content>
+      </shape>
+      <shape width="12" height="24" topLeftX="687" topLeftY="224" type="text" id="bkk">
+        <content verticalAlign="top" fontSize="18" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><strong><span color="rgba(194, 112, 61, 1)" fontSize="18">→</span></strong></p>
+        </content>
+      </shape>
+      <shape width="200" height="150" topLeftX="699" topLeftY="158" presetHandlers="10" type="rect" id="bCW">
+        <fill>
+          <fillColor color="rgba(255, 255, 255, 1)"/>
+        </fill>
+        <border color="rgba(214, 206, 194, 1)" width="1"/>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="200" height="5" topLeftX="699" topLeftY="158" presetHandlers="0" type="rect" id="bCI">
+        <fill>
+          <fillColor color="rgba(194, 112, 61, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="200" height="26" topLeftX="699" topLeftY="180" type="text" id="bCm">
+        <content verticalAlign="top" fontSize="16" fontFamily="思源黑体" color="rgba(194, 112, 61, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><strong><span color="rgba(194, 112, 61, 1)" fontSize="16">04</span></strong></p>
+        </content>
+      </shape>
+      <shape width="176" height="26" topLeftX="711" topLeftY="210" type="text" id="bkC">
+        <content verticalAlign="top" fontSize="15" fontFamily="思源黑体" color="rgba(20, 82, 94, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="center" wrap="false">
+          <p><strong><span color="rgba(20, 82, 94, 1)" fontSize="15">编排与验收</span></strong></p>
+        </content>
+      </shape>
+      <shape width="172" height="60" topLeftX="713" topLeftY="242" type="text" id="bCd">
+        <content verticalAlign="top" fontSize="12" fontFamily="思源黑体" color="rgba(95, 113, 128, 1)" textAlign="center" wrap="false">
+          <p><span color="rgba(95, 113, 128, 1)" fontSize="12">检查联调回归验证</span></p>
+        </content>
+      </shape>
+      <line id="bCx" startX="60" startY="340" endX="900.0005952378843" endY="340">
+        <border color="rgba(222, 214, 202, 1)" width="1"/>
+      </line>
+      <shape width="840" height="60" topLeftX="60" topLeftY="356" type="text" id="bkz">
+        <content verticalAlign="top" fontSize="14" fontFamily="思源黑体" color="rgba(28, 40, 50, 1)" lineSpacing="multiple:1.6" textAlign="left">
+          <p><span color="rgba(28, 40, 50, 1)" fontSize="14">本人承担需求分析、方案设计、任务编排、质量验收与风险控制，即使不逐行写代码，也能借助 AI 高效、完整地交付一套可用系统，对应售前/解决方案与项目交付的核心能力。</span></p>
+        </content>
+      </shape>
+    </data>
+    <note id="bCl">
+      <content>
+        <p>这是我最想强调的能力：我用多 Agent 独立交付了完整系统，承担需求、编排、验收与风控，正是解决方案/交付岗位的核心。</p>
+      </content>
+    </note>
+  </slide>
+  <slide id="pzl">
+    <style>
+      <fill id="fzl">
+        <fillColor color="rgba(16, 42, 48, 1)"/>
+      </fill>
+    </style>
+    <data>
+      <shape width="60" height="4" topLeftX="60" topLeftY="180" presetHandlers="2" type="rect" id="bkg">
+        <fill>
+          <fillColor color="rgba(194, 112, 61, 1)"/>
+        </fill>
+        <content fontSize="16" fontFamily="思源黑体" color="rgba(31, 35, 41, 1)"/>
+      </shape>
+      <shape width="840" height="60" topLeftX="60" topLeftY="206" type="text" id="bkj">
+        <content verticalAlign="top" fontSize="40" fontFamily="思源黑体" color="rgba(255, 255, 255, 1)" bold="true" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><strong><span color="rgba(255, 255, 255, 1)" fontSize="40">感谢聆听</span></strong></p>
+        </content>
+      </shape>
+      <shape width="840" height="28" topLeftX="60" topLeftY="290" type="text" id="bkc">
+        <content verticalAlign="top" fontSize="17" fontFamily="思源黑体" color="rgba(200, 214, 218, 1)" lineSpacing="multiple:1.4" textAlign="left" wrap="false">
+          <p><span color="rgba(200, 214, 218, 1)" fontSize="17">StreamGear · 直播间设备智能清点解决方案</span></p>
+        </content>
+      </shape>
+      <line id="bkt" startX="60" startY="340" endX="360.001666662037" endY="340">
+        <border color="rgba(120, 150, 156, 1)" width="1"/>
+      </line>
+      <shape width="840" height="24" topLeftX="60" topLeftY="360" type="text" id="bkT">
+        <content verticalAlign="top" fontSize="13.5" fontFamily="思源黑体" color="rgba(170, 190, 196, 1)" lineSpacing="multiple:1.4" textAlign="left">
+          <p><span color="rgba(170, 190, 196, 1)" fontSize="13.5">联系方式：【待填】 · 求职意向：售前 / 解决方案 / 实施交付</span></p>
+        </content>
+      </shape>
+    </data>
+    <note id="bkW">
+      <content>
+        <p>结尾：感谢聆听，表达求职意向，联系方式留占位，现场可补充。</p>
+      </content>
+    </note>
+  </slide>
+</presentation>

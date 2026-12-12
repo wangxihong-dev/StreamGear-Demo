@@ -1,0 +1,159 @@
+/* H5 移动端全局样式：移动优先、大按钮、窄屏适配 */
+:root {
+  --sg-primary: #1989fa;
+  --sg-success: #07c160;
+  --sg-warning: #ff976a;
+  --sg-danger: #ee0a24;
+  --sg-bg: #f5f6f8;
+  --sg-card: #ffffff;
+  --sg-text: #323233;
+  --sg-text-2: #646566;
+  --sg-text-3: #969799;
+  --sg-border: #ebedf0;
+  --touch-min: 44px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--sg-bg);
+  color: var(--sg-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica,
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app-h5 {
+  min-height: 100vh;
+}
+
+a {
+  color: var(--sg-primary);
+  text-decoration: none;
+}
+
+/* 触控目标最小 44px */
+button,
+.sg-touch {
+  min-height: var(--touch-min);
+}
+
+.sg-page {
+  padding: 12px;
+  padding-bottom: 96px;
+}
+
+.sg-card {
+  background: var(--sg-card);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.sg-card__title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+.sg-muted {
+  color: var(--sg-text-3);
+}
+
+.sg-danger {
+  color: var(--sg-danger);
+}
+
+.sg-success {
+  color: var(--sg-success);
+}
+
+.sg-warning {
+  color: var(--sg-warning);
+}
+
+/* 底部固定操作栏 */
+.sg-footer-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 1px solid var(--sg-border);
+  display: flex;
+  gap: 10px;
+}
+
+.sg-footer-bar .van-button {
+  flex: 1;
+  height: 48px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+/* 大按钮 */
+.sg-big-btn {
+  height: 48px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+/* 顶部统计条 */
+.sg-stat-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 13px;
+}
+.sg-stat-bar .sg-stat {
+  background: var(--sg-bg);
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+.sg-stat-bar .sg-stat--alert {
+  color: var(--sg-danger);
+  background: #ffe1e1;
+}
+
+/* 四色角标 */
+.sg-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+/* 空状态 */
+.sg-empty {
+  text-align: center;
+  color: var(--sg-text-3);
+  padding: 48px 16px;
+}
+
+/* 编号疑似位高亮 */
+.sg-no-char {
+  font-family: 'SFMono-Regular', Consolas, Menlo, monospace;
+  font-size: 24px;
+  letter-spacing: 2px;
+}
+.sg-no-char .sg-no-char--suspect {
+  color: var(--sg-warning);
+  background: #fff3e8;
+  border-radius: 4px;
+  padding: 0 2px;
+}
