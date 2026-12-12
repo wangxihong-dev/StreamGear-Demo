@@ -1,8 +1,10 @@
 # StreamGear 直播间设备清点系统 · 前端
 
-单 Vite 工程、双入口：
+界面按钮、误拍删除和手机导出步骤见[图解盘点指南](../README.md#用手机盘点)。
 
-- **H5（手机端，Vant）**：`base=/h5/`，现场技术人员 / 店长拍照、识别、提交、发飞书；
+单 Vite 工程提供两个入口
+
+- **H5（手机端，Vant）**：`base=/h5/`，现场人员拍标签、登记无码设备、保存主机高清照，提交房间后可下载带图片的 Excel；
 - **PC 后台（Element Plus）**：`base=/admin/`，队长看进度看板、改派、待补录、房间/字典管理、导出。
 
 技术栈：Vue 3 + Vite + TypeScript + Pinia + Vue Router + Vant / Element Plus（均按需引入）+ axios + compressorjs。

@@ -30,7 +30,7 @@ pip install -r requirements.txt -c constraints.txt
 
 ### 1.2 预置 PaddleOCR 模型（禁止运行时公网下载）
 
-在一台联网机器上按 `SETUP-NOTES.md` 第 3 节下载 mobile 模型后，整理为：
+仓库在 `backend/models/paddleocr` 提供三组模型文件。目录应包含以下内容。
 
 ```
 backend/models/paddleocr/
@@ -41,7 +41,7 @@ backend/models/paddleocr/
 
 每个子目录含 `inference.json`、`inference.pdiparams`、`inference.yml`。
 模型目录通过环境变量 `OCR_MODEL_DIR` 指定，容器内由 compose 只读挂载到
-`/app/models/paddleocr`（见 `docs/deployment.md` 6.3）。模型体积大，**不进 Git**。
+`/app/models/paddleocr`（见 `docs/deployment.md` 6.3）。首次部署的挂载配置见[安装指南](../docs/install.md)。
 
 ## 2. 配置
 
@@ -67,7 +67,7 @@ Copy-Item ../.env.example ../.env
 #   建库：CREATE DATABASE streamgear CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 # 配置本次终端的连接串（PowerShell；本地 root 空口令示例）
-$env:DATABASE_URL = "mysql+pymysql://demo:example_password@localhost/streamgear"
+$env:DATABASE_URL = "mysql+pymysql://root:replace_with_random_database_password@127.0.0.1:3306/streamgear?charset=utf8mb4"
 
 # 建表与种子数据（84 房间 + 11 资产类型），重复执行幂等
 python -m alembic -c alembic.ini upgrade head
