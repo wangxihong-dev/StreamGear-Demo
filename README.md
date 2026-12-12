@@ -2,7 +2,7 @@
 
 用手机拍设备标签，核对编号，盘完一间就能保存一份带照片的 Excel。没有标签的设备也能登记，主机可以单独留一张高清照。
 
-[开始手机盘点](#用手机盘点)　·　[队长建房间](#队长建房间)　·　[让 AI 帮我安装](#让-ai-帮我安装)　·　[下载示例表格](docs/examples/演示库房_盘点表.xlsx)
+[开始手机盘点](#用手机盘点)　·　[队长建房间](#队长建房间)　·　[让 AI 帮我安装](#让-ai-帮我安装)　·　[下载示例表格](docs/examples/演示库房_盘点表.xlsx)　·　[系统架构图](#系统架构图)　·　[文件用途索引](docs/file-guide.md)
 
 演示场景使用虚构的库房和设备数据。
 
@@ -61,6 +61,50 @@
 <img src="docs/images/quickstart/04-export.png" width="820" alt="电脑后台导出页，已选演示库房，可导出房间盘点表、重复编码清单或损坏清单">
 
 演示场景使用虚构的库房和设备数据。
+
+## 系统架构图
+
+手机和电脑访问同一套盘点数据。下图以公司内网的 Docker 部署为例，箭头表示一次操作经过哪些模块。
+
+```mermaid
+flowchart TD
+    phone["手机盘点页 /h5/"] --> entry["Nginx 网页入口"]
+    pc["电脑管理后台 /admin/"] --> entry
+    entry -->|业务请求 /api/| api["FastAPI 盘点服务"]
+    api -->|拍标签| scan["条码识别 · 必要时读取局部文字"]
+    scan -->|编号与识别结果| record["核对编号与设备登记"]
+    api -->|无码登记| record
+    record --> db[("MySQL 房间与设备记录")]
+    record --> photos[("照片目录 原图与缩略图")]
+    api -->|拍主机| host["保存高清照片"]
+    host -->|照片路径与归属| db
+    host --> photos
+    db --> export["生成房间盘点表"]
+    photos --> export
+    export --> xlsx["手机下载或电脑导出 Excel"]
+```
+
+Windows 桌面启动包用 Vite 提供网页入口。数据库保存设备编号、房间和照片路径，图片文件保存在上传目录。点开房间清单时，页面按记录里的路径加载缩略图。[桌面启动脚本](start-streamgear.ps1) · [Docker 服务配置](deploy/docker-compose.yml) · [网页入口配置](deploy/nginx.conf)
+
+### 跟一台设备走一遍
+
+| 你在手机上看到什么 | 系统做了什么 | 对应文件 |
+| --- | --- | --- |
+| 点 **拍标签**，出现「识别中」 | 房间页接收照片，后端安排识别。先读条码，需要时再从标签的局部区域读数字。 | [手机房间页](frontend/src/views/h5/RoomInventory.vue) · [上传接口](backend/app/api/v1/recognition.py) · [识别流程](backend/app/recognition/pipeline.py) |
+| 清单出现设备，或提示确认、重拍 | 服务核对识别结果和重复编码。证据不足时返回提示，盘点员可以核对或补拍。 | [登记流程](backend/app/services/recognition_service.py) · [查重规则](backend/app/services/dedup_service.py) |
+| 点 **完成提交**，再保存 Excel | 服务记录提交状态。下载时重新读取这间房的有效记录和照片，把设备行与主机照片区写入表格。 | [房间提交](backend/app/services/submit_service.py) · [手机下载入口](backend/app/api/v1/rooms.py) · [Excel 排版和图片](backend/app/services/export_service.py) |
+
+## 从功能找到文件
+
+| 想了解或修改什么 | 从这里读起 |
+| --- | --- |
+| 手机首页的身份选择、字号和颜色 | [欢迎页](frontend/src/views/h5/Welcome.vue) · [手机全局样式](frontend/src/styles/h5.scss) |
+| 无码设备怎么登记、误拍后怎么删除 | [登记表单](frontend/src/components/h5/NoCodeForm.vue) · [设备卡片](frontend/src/components/h5/RecordCard.vue) · [设备记录服务](backend/app/services/record_service.py) |
+| 主机照片如何保存、预览和删除 | [主机照片面板](frontend/src/components/h5/HostPhotoPanel.vue) · [主机照片服务](backend/app/services/host_photo_service.py) |
+| 怎么核对 50 人同时盘点的结果 | [并发测试脚本](qa/load_50.py) · [手机流程测试](qa/mobile_load_workflow.py) · [实测报告](qa/mobile-50-report.md) |
+
+要查其他文件，打开索引后用浏览器的「在页面中查找」输入文件名。索引覆盖源码、配置、模型、样本、测试和交付资料。[完整文件用途索引](docs/file-guide.md)
+
 
 ## 让 AI 帮我安装
 
