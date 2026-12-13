@@ -28,4 +28,49 @@
 
 ## 耐久测试
 
-独立测试实例每 15 分钟发起一轮 50 个会话的混合操作，包含识别、无码重试、主机上传读回和 Excel 下载，逐轮核对数据库数量。长时实测结论在运行结束后补录。
+独立测试实例每 15 分钟发起一轮 50 个会话的混合操作，包含识别、无码重试、主机上传读回和 Excel 下载，逐轮核对数据库数量。
+
+**本次覆盖 6 小时 00 分 20 秒，25 轮全部通过，已完成轮次的业务校验错误为 0。** 2026 年 12 月 12 日北京时间 16:00:58 启动，最后一轮于 22:01:18 通过。Windows 系统事件显示电脑于 22:06:48 进入睡眠，次日 13:10:56 出现唤醒记录。原定 23:38 截止，按 15 分钟间隔应有 31 轮，最后 6 轮缺少运行记录，日志也没有 `complete` 结束标记。完整时段的稳定性仍待验证。
+
+| 核对项 | 已完成 25 轮的结果 |
+| --- | --- |
+| 并发规模 | 每轮 50 个模拟会话，共完成 1,250 次业务流程。每 15 分钟集中发起一轮。 |
+| 标签识别 | 500 次上传。脚本核对自动确认的编号，并接受符合预期的重复编码拦截。 |
+| 无码登记 | 250 次请求使用固定的房间请求标识，最终保留 50 条不同记录。 |
+| 主机照片 | 250 张上传并读回，每轮新增数量符合预期。 |
+| 手机端房间 Excel | 250 次提交并下载，通过工作表名称和内嵌图片检查。 |
+| 每轮用时 | 中位数 21.30 秒，最短 18.28 秒，最长 34.80 秒。 |
+
+<details>
+<summary>查看原始逐轮日志（时间为 UTC，加 8 小时即北京时间）</summary>
+
+```jsonl
+{"at": "2026-12-12T08:00:58.400181+00:00", "event": "start", "deadline": 1797089880.0, "interval": 900}
+{"at": "2026-12-12T08:01:19.697826+00:00", "event": "wave", "wave": 1, "users": 50, "seconds": 21.3, "new_hosts": 10, "unique_no_code": 10}
+{"at": "2026-12-12T08:16:22.231949+00:00", "event": "wave", "wave": 2, "users": 50, "seconds": 23.83, "new_hosts": 20, "unique_no_code": 20}
+{"at": "2026-12-12T08:31:21.914011+00:00", "event": "wave", "wave": 3, "users": 50, "seconds": 23.51, "new_hosts": 30, "unique_no_code": 30}
+{"at": "2026-12-12T08:46:20.385880+00:00", "event": "wave", "wave": 4, "users": 50, "seconds": 21.98, "new_hosts": 40, "unique_no_code": 40}
+{"at": "2026-12-12T09:01:17.136248+00:00", "event": "wave", "wave": 5, "users": 50, "seconds": 18.73, "new_hosts": 50, "unique_no_code": 50}
+{"at": "2026-12-12T09:16:20.372398+00:00", "event": "wave", "wave": 6, "users": 50, "seconds": 21.97, "new_hosts": 60, "unique_no_code": 50}
+{"at": "2026-12-12T09:31:21.167375+00:00", "event": "wave", "wave": 7, "users": 50, "seconds": 22.76, "new_hosts": 70, "unique_no_code": 50}
+{"at": "2026-12-12T09:46:20.706949+00:00", "event": "wave", "wave": 8, "users": 50, "seconds": 22.3, "new_hosts": 80, "unique_no_code": 50}
+{"at": "2026-12-12T10:01:18.114791+00:00", "event": "wave", "wave": 9, "users": 50, "seconds": 19.7, "new_hosts": 90, "unique_no_code": 50}
+{"at": "2026-12-12T10:16:16.734330+00:00", "event": "wave", "wave": 10, "users": 50, "seconds": 18.28, "new_hosts": 100, "unique_no_code": 50}
+{"at": "2026-12-12T10:31:18.265329+00:00", "event": "wave", "wave": 11, "users": 50, "seconds": 19.82, "new_hosts": 110, "unique_no_code": 50}
+{"at": "2026-12-12T10:46:21.195467+00:00", "event": "wave", "wave": 12, "users": 50, "seconds": 22.76, "new_hosts": 120, "unique_no_code": 50}
+{"at": "2026-12-12T11:01:21.509609+00:00", "event": "wave", "wave": 13, "users": 50, "seconds": 23.08, "new_hosts": 130, "unique_no_code": 50}
+{"at": "2026-12-12T11:16:18.619233+00:00", "event": "wave", "wave": 14, "users": 50, "seconds": 20.19, "new_hosts": 140, "unique_no_code": 50}
+{"at": "2026-12-12T11:31:16.913216+00:00", "event": "wave", "wave": 15, "users": 50, "seconds": 18.5, "new_hosts": 150, "unique_no_code": 50}
+{"at": "2026-12-12T11:46:19.145120+00:00", "event": "wave", "wave": 16, "users": 50, "seconds": 20.73, "new_hosts": 160, "unique_no_code": 50}
+{"at": "2026-12-12T12:01:21.746240+00:00", "event": "wave", "wave": 17, "users": 50, "seconds": 23.33, "new_hosts": 170, "unique_no_code": 50}
+{"at": "2026-12-12T12:16:20.642667+00:00", "event": "wave", "wave": 18, "users": 50, "seconds": 22.22, "new_hosts": 180, "unique_no_code": 50}
+{"at": "2026-12-12T12:31:18.496749+00:00", "event": "wave", "wave": 19, "users": 50, "seconds": 20.09, "new_hosts": 190, "unique_no_code": 50}
+{"at": "2026-12-12T12:46:17.387603+00:00", "event": "wave", "wave": 20, "users": 50, "seconds": 18.98, "new_hosts": 200, "unique_no_code": 50}
+{"at": "2026-12-12T13:01:18.949815+00:00", "event": "wave", "wave": 21, "users": 50, "seconds": 20.53, "new_hosts": 210, "unique_no_code": 50}
+{"at": "2026-12-12T13:16:25.200408+00:00", "event": "wave", "wave": 22, "users": 50, "seconds": 26.8, "new_hosts": 220, "unique_no_code": 50}
+{"at": "2026-12-12T13:31:33.204447+00:00", "event": "wave", "wave": 23, "users": 50, "seconds": 34.8, "new_hosts": 230, "unique_no_code": 50}
+{"at": "2026-12-12T13:46:18.337061+00:00", "event": "wave", "wave": 24, "users": 50, "seconds": 19.93, "new_hosts": 240, "unique_no_code": 50}
+{"at": "2026-12-12T14:01:18.253763+00:00", "event": "wave", "wave": 25, "users": 50, "seconds": 19.84, "new_hosts": 250, "unique_no_code": 50}
+```
+
+</details>
