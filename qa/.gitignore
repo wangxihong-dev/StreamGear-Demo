@@ -1,0 +1,10 @@
+# qa 工作区忽略项
+# eval.csv 含资产编号（识别评测输出），禁止提交/外传
+eval.csv
+shots/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+debug_tmp/
+local-results/

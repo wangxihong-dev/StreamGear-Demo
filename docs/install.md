@@ -2,7 +2,7 @@
 
 下面由负责部署的同事在一台公司内网电脑上操作一次。准备好已启动的 Docker（含 Compose），确保电脑的 80 端口可用。以下命令在 Windows PowerShell 中执行。
 
-1. 将演示包解压到本机，在含有 `README.md` 和 `deploy` 的目录打开 PowerShell。
+1. 在 GitHub 项目页面点 **Code**，复制 HTTPS 地址，然后在个人电脑运行 `git clone 你复制的地址 StreamGear-Demo`。也可以打开已经复制到本机的项目文件夹。在含有 `README.md` 和 `deploy` 的目录打开 PowerShell。
 
 2. 从模板创建本机配置文件，再用记事本打开。已有 `.env` 的电脑保留现有文件。
 

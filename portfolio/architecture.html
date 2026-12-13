@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>StreamGear 直播间设备智能清点系统 - 总体架构图</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif; background:#f4f7fa; padding:36px; width:1600px; }
+  .canvas { width:7228px; background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:34px 38px; }
+  .head { text-align:center; margin-bottom:6px; }
+  .head h1 { font-size:34px; color:#0f3a5c; letter-spacing:1px; }
+  .head .sub { margin-top:10px; font-size:17px; color:#5b7186; }
+  .layer { display:flex; align-items:stretch; margin-top:16px; border-radius:12px; overflow:hidden; border:1px solid #dce5ee; }
+  .tag { width:150px; flex:0 0 150px; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff; }
+  .tag .t { font-size:21px; font-weight:700; writing-mode:horizontal-tb; }
+  .tag .e { font-size:12px; margin-top:6px; opacity:.85; letter-spacing:1px; }
+  .body { flex:1; padding:16px 20px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .mod { background:#fff; border:1.5px solid #cdd9e5; border-radius:9px; padding:12px 16px; min-width:150px; text-align:center; flex:1; }
+  .mod .n { font-size:18px; font-weight:700; color:#16384f; }
+  .mod .d { font-size:12.5px; color:#6b7f92; margin-top:5px; line-height:1.5; }
+  .arrow { text-align:center; color:#90a4b8; font-size:22px; line-height:1; margin-top:7px; }
+  .l1 .tag { background:#1f7a8c; } .l1 .mod { border-color:#9fc6cf; background:#f2f9fa; }
+  .l2 .tag { background:#2a6f97; } .l2 .mod { border-color:#a9c4d8; background:#f1f7fb; }
+  .l3 .tag { background:#2b7f7a; } .l3 .mod { border-color:#a9cdc9; background:#f1f9f7; }
+  .l4 .tag { background:#c2703d; } .l4 .mod { border-color:#ddb59a; background:#fdf6f0; }
+  .l5 .tag { background:#3a5a8c; } .l5 .mod { border-color:#b3c2d8; background:#f3f6fb; }
+  .l6 .tag { background:#5a6b7b; } .l6 .mod { border-color:#c2ccd6; background:#f6f8fa; }
+  .env { display:flex; gap:12px; margin-top:14px; }
+  .env .mod { flex:1; min-width:0; }
+  .note { margin-top:18px; padding:14px 18px; background:#f0f6fb; border-left:5px solid #2a6f97; border-radius:6px; font-size:14px; color:#35516a; line-height:1.7; }
+  .foot { text-align:right; margin-top:14px; font-size:12.5px; color:#93a3b3; }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="head">
+      <h1>StreamGear 直播间设备智能清点系统 · 总体架构图</h1>
+      <div class="sub">私有化本地部署 · 内网运行 · 拍照即识别 · 全流程可追溯（v0.3.1）</div>
+    </div>
+
+    <div class="layer l1">
+      <div class="tag"><div class="t">终端层</div><div class="e">CLIENT</div></div>
+      <div class="body">
+        <div class="mod"><div class="n">H5 手机端</div><div class="d">技术人员：拍照识别 · 颜色认领<br>清点提交 · 手动/无码登记</div></div>
+        <div class="mod"><div class="n">PC 管理后台</div><div class="d">管理员：批次管理 · 房间/设备<br>待办工作台 · 台账 · 看板</div></div>
+      </div>
+    </div>
+    <div class="arrow">▼ 浏览器 / 内网访问（H5 与后台同一套后端）</div>
+
+    <div class="layer l2">
+      <div class="tag"><div class="t">接入层</div><div class="e">API</div></div>
+      <div class="body">
+        <div class="mod"><div class="n">FastAPI / Uvicorn</div><div class="d">REST API 统一接口 · 鉴权与口令登录</div></div>
+        <div class="mod"><div class="n">静态资源服务</div><div class="d">/uploads 照片与缩略图 · 批次地图</div></div>
+      </div>
+    </div>
+    <div class="arrow">▼ 请求 / 响应</div>
+
+    <div class="layer l3">
+      <div class="tag"><div class="t">业务服务层</div><div class="e">SERVICE</div></div>
+      <div class="body">
+        <div class="mod"><div class="n">批次管理</div><div class="d">集中/日常盘点 · 批次地图</div></div>
+        <div class="mod"><div class="n">颜色认领</div><div class="d">分区认领 · 责任到人</div></div>
+        <div class="mod"><div class="n">设备记录</div><div class="d">三级查重 · 重复处理</div></div>
+        <div class="mod"><div class="n">房间管理</div><div class="d">启用/停用 · 强制级联删除</div></div>
+        <div class="mod"><div class="n">待办 / 台账</div><div class="d">6 类待办 · 跨批次台账</div></div>
+        <div class="mod"><div class="n">看板 / 催办</div><div class="d">进度可视化 · 一键催办</div></div>
+      </div>
+    </div>
+    <div class="arrow">▼ 调用识别引擎</div>
+
+    <div class="layer l4">
+      <div class="tag"><div class="t">识别引擎层</div><div class="e">LOCAL AI</div></div>
+      <div class="body">
+        <div class="mod"><div class="n">PaddleOCR（本地离线）</div><div class="d">文本检测 det · 文本识别 rec · 方向分类 cls</div></div>
+        <div class="mod"><div class="n">二维码解码</div><div class="d">标签二维码兜底识别</div></div>
+        <div class="mod"><div class="n">绿/黄/橙三级置信度</div><div class="d">高置信自动入库 · 低置信重拍/手动</div></div>
+      </div>
+    </div>
+    <div class="arrow">▼ 读写数据 / 读取本地模型</div>
+
+    <div class="layer l5">
+      <div class="tag"><div class="t">数据层</div><div class="e">DATA</div></div>
+      <div class="body">
+        <div class="mod"><div class="n">MySQL 数据库（5 张表）</div><div class="d">stocktake · room · room_claim · device_record · asset_type_dict</div></div>
+        <div class="mod"><div class="n">本地文件存储</div><div class="d">标签照片 · 缩略图 · 损坏照 · 批次地图</div></div>
+      </div>
+    </div>
+
+    <div class="layer l6">
+      <div class="tag"><div class="t">运行环境</div><div class="e">ON-PREMISE</div></div>
+      <div class="body">
+        <div class="env">
+          <div class="mod"><div class="n">公司内网 / 普通 PC</div><div class="d">CPU 运行 · 无需 GPU</div></div>
+          <div class="mod"><div class="n">一键启动</div><div class="d">MySQL→后端→前端</div></div>
+          <div class="mod"><div class="n">数据安全</div><div class="d">本地存储 · 可备份恢复</div></div>
+          <div class="mod"><div class="n">离线可用</div><div class="d">模型预置 · 不依赖公网</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>架构说明：</b>系统采用经典分层架构，AI 仅在“识别录入”环节，其余盘点流程（认领、查重、台账、看板）均为确定性业务逻辑；
+      全部组件可在公司内网一台普通 PC 上运行，OCR 模型与照片均本地存储，<b>不联网、不触发公网下载</b>，数据可备份、可恢复，满足设备资产数据安全与可追溯要求。
+    </div>
+    <div class="foot">StreamGear 直播间设备智能清点系统 · 总体架构图（求职作品集）</div>
+  </div>
+</body>
+</html>
