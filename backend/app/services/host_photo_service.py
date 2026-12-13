@@ -63,7 +63,7 @@ def upload_host_photo(
     temp_path = None
     try:
         try:
-            temp_path, image, file_uuid = storage_service.save_temp(data, quality=95)
+            temp_path, preview, file_uuid = storage_service.save_host_original(data)
         except (ValueError, OSError, Image.DecompressionBombError) as exc:
             raise BusinessError(4000, "无法读取主机照片，请选择清晰的 JPG 或 PNG 照片") from exc
         photo = HostPhoto(
@@ -85,21 +85,23 @@ def upload_host_photo(
                 if existing is not None:
                     return photo_to_dict(existing)
             raise
-        rel = (
+        stem = (
             f"hosts/{batch.batch_date.strftime('%Y%m%d')}/{room.room_id}/"
-            f"{photo.host_photo_id}_{file_uuid}.jpg"
+            f"{photo.host_photo_id}_{file_uuid}"
         )
-        photo.photo_path = rel
-        photo.thumb_path = rel.replace(".jpg", "_thumb.jpg")
+        original_path = stem + temp_path.suffix
+        thumb_path = stem + "_thumb.jpg"
+        photo.photo_path = original_path
+        photo.thumb_path = thumb_path
         try:
             storage_service.finalize_host_photo(
-                temp_path, image, batch.batch_date, room.room_id,
+                temp_path, preview, batch.batch_date, room.room_id,
                 photo.host_photo_id, file_uuid,
             )
             db.commit()
         except Exception:
             db.rollback()
-            storage_service.delete_files([rel, rel.replace(".jpg", "_thumb.jpg")])
+            storage_service.delete_files([original_path, thumb_path])
             raise
         return photo_to_dict(photo)
     finally:

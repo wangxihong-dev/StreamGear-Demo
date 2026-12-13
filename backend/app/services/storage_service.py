@@ -10,13 +10,14 @@
 """
 from __future__ import annotations
 
+import io
 import os
 import uuid
 from datetime import date
 from pathlib import Path
 from typing import List, Optional, Tuple
 
-from PIL import Image
+from PIL import Image, ImageOps
 
 from app.core.config import (
     ALLOWED_IMAGE_EXTENSIONS,
@@ -83,6 +84,26 @@ def save_temp(data: bytes, quality: int = imgutil.JPEG_QUALITY) -> Tuple[Path, I
     return path, image, file_uuid
 
 
+def save_host_original(data: bytes) -> Tuple[Path, Image.Image, str]:
+    """保留 JPEG/PNG 文件字节，仅为手机列表解码一张小预览图。"""
+    with Image.open(io.BytesIO(data), formats=("JPEG", "PNG")) as source:
+        suffix = ".jpg" if source.format == "JPEG" else ".png"
+        pixel_limit = 64_000_000 if source.format == "JPEG" else 32_000_000
+        if source.width * source.height > pixel_limit:
+            raise ValueError("照片像素过大")
+        source.draft("RGB", imgutil.THUMBNAIL_SIZE)
+        source.thumbnail(imgutil.THUMBNAIL_SIZE, Image.Resampling.LANCZOS)
+        preview = ImageOps.exif_transpose(source).convert("RGB")
+    file_uuid = uuid.uuid4().hex
+    temp = tmp_dir() / f"{file_uuid}{suffix}"
+    try:
+        temp.write_bytes(data)
+    except OSError:
+        cleanup_temp(temp)
+        raise
+    return temp, preview, file_uuid
+
+
 def save_temp_bytes(data: bytes) -> Path:
     """损坏照片等附属图：归一化后写临时文件（返回路径，uuid 由文件名体现）。"""
     path = tmp_dir() / f"{uuid.uuid4().hex}.jpg"
@@ -145,10 +166,10 @@ def finalize_host_photo(
 ) -> Tuple[str, str]:
     """主机照片独立目录保存，文件名使用 host_photo_id，不占用资产记录 id。"""
     target_dir = _host_dir(batch_date, room_id)
-    final_path = target_dir / f"{host_photo_id}_{file_uuid}.jpg"
+    final_path = target_dir / f"{host_photo_id}_{file_uuid}{temp_path.suffix}"
     thumb_path = target_dir / f"{host_photo_id}_{file_uuid}_thumb.jpg"
     os.replace(temp_path, final_path)
-    imgutil.save_thumbnail(image, thumb_path)
+    image.save(thumb_path, format="JPEG", quality=imgutil.THUMBNAIL_QUALITY)
     return _to_rel(final_path), _to_rel(thumb_path)
 
 

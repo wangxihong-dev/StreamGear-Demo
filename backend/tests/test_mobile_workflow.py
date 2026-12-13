@@ -1,5 +1,8 @@
 import io
 import threading
+import zipfile
+
+import pytest
 from concurrent.futures import ThreadPoolExecutor
 from types import SimpleNamespace
 from uuid import uuid4
@@ -35,19 +38,24 @@ def test_predictor_stays_on_its_construction_thread(monkeypatch):
         lane.worker.shutdown()
 
 
-def test_mobile_photos_and_scoped_workbook(client, db):
+@pytest.mark.parametrize("photo_format", ["JPEG", "PNG"])
+def test_mobile_photos_and_scoped_workbook(client, db, photo_format):
     batch = make_full_zone_batch(db)
     rooms = db.query(Room).order_by(Room.room_id).limit(2).all()
     room_id = rooms[0].room_id
     claim(db, batch.batch_id, [room_id], '盘点员')
     fields = dict(batch_id=batch.batch_id, room_id=room_id, photographer_role='tech', photographer_name='盘点员')
     stream = io.BytesIO()
-    Image.new('RGB', (2400, 1800), 'white').save(stream, format='JPEG')
-    files = {'file': ('photo.jpg', stream.getvalue(), 'image/jpeg')}
+    image = Image.new('RGB', (3200, 2400), 'white')
+    image.paste('navy', (0, 0, 1600, 1200))
+    image.save(stream, format=photo_format)
+    files = {'file': ('photo.jpg', stream.getvalue(), f'image/{photo_format.lower()}')}
     host = client.post(f'{PREFIX}/host-photos/upload', data=fields, files=files).json()
     assert host['code'] == 0
     original = client.get(host['data']['photo_url'])
-    assert Image.open(io.BytesIO(original.content)).size == (2400, 1800)
+    assert original.content == stream.getvalue()
+    thumb = client.get(host['data']['thumb_url'])
+    assert max(Image.open(io.BytesIO(thumb.content)).size) <= 320
     records = client.get(f'{PREFIX}/rooms/{room_id}/records', params={'batch_id':batch.batch_id}).json()['data']
     assert records['host_photos'][0]['host_photo_id'] == host['data']['host_photo_id']
     assert records['total_count'] == 0
@@ -57,7 +65,11 @@ def test_mobile_photos_and_scoped_workbook(client, db):
     assert register() == register()
     response = client.post(f'{PREFIX}/rooms/{room_id}/submit', json=fields)
     path = response.json()['data']['export_path']
-    workbook = load_workbook(io.BytesIO(client.get(path).content))
+    download = client.get(path)
+    with zipfile.ZipFile(io.BytesIO(download.content)) as package:
+        media = [package.read(n) for n in package.namelist() if n.startswith('xl/media/')]
+        assert stream.getvalue() in media
+    workbook = load_workbook(io.BytesIO(download.content))
     assert workbook.active['D2'].value == '无码'
     assert len(workbook.active._images) == 2
     workbook.close()

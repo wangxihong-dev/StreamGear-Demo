@@ -113,6 +113,24 @@ def _embed_stock_photo(ws, row: int, col: int, rel_path: Optional[str]) -> bool:
         return False
 
 
+def _embed_host_original(ws, row: int, photo: HostPhoto) -> None:
+    cell = ws.cell(row=row, column=5)
+    try:
+        picture = XLImage(str(storage_service.absolute_path(photo.photo_path)))
+    except (OSError, ValueError):
+        if _embed_stock_photo(ws, row, 5, photo.thumb_path):
+            ws.cell(row=row, column=6, value="主机原图缺失，仅附预览图")
+        else:
+            cell.value = "照片文件缺失"
+        return
+    # Excel 的绘图尺寸只控制单元格布局，工作簿媒体保留原始分辨率。
+    scale = min(1, 440 / picture.width, 360 / picture.height)
+    picture.width = max(1, round(picture.width * scale))
+    picture.height = max(1, round(picture.height * scale))
+    ws.add_image(picture, cell.coordinate)
+    ws.row_dimensions[row].height = picture.height * 0.75 + 6
+
+
 def _filter_records(db: Session, batch_id: int, room_ids: Optional[List[int]],
                     room_type: Optional[str], floor: Optional[int]) -> List[DeviceRecord]:
     return record_repo.list_for_export(
@@ -160,13 +178,10 @@ def _build_stocktake_xlsx(records: List[DeviceRecord], host_photos: List[HostPho
             ws.cell(row=row, column=2, value=ROOM_TYPE_LABEL.get(room_type, room_type))
             ws.cell(row=row, column=3, value=room.floor if room else None)
             ws.cell(row=row, column=4, value=_dt(photo.shot_at))
-            if not _embed_stock_photo(
-                ws, row, 5, photo.thumb_path or photo.photo_path
-            ):
-                ws.cell(row=row, column=5, value="照片文件缺失")
+            _embed_host_original(ws, row, photo)
             row += 1
 
-    _autosize(ws, [18, 12, 8, 20, 46])
+    _autosize(ws, [18, 12, 8, 20, 65 if host_photos else 46])
     ws.freeze_panes = "A2"
     buf = io.BytesIO()
     wb.save(buf)
@@ -198,7 +213,7 @@ def export_stocktake(db: Session, batch_id: int, room_ids: Optional[List[int]],
         return content, f"{_safe_filename(room.room_name)}_盘点表.xlsx", XLSX_MIME
 
     buf = io.BytesIO()
-    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_STORED) as zf:
         for rid in target_ids:
             room = rooms.get(rid)
             if room is None:
