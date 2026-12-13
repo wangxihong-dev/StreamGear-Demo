@@ -7,14 +7,16 @@
       type="file"
       accept="image/*"
       capture="environment"
-      @change="onChange($event)"
+      @input="picker.picked"
+      @change="picker.picked"
     />
     <input
       ref="albumInput"
       class="photo-input__file"
       type="file"
       accept="image/*"
-      @change="onChange($event)"
+      @input="picker.picked"
+      @change="picker.picked"
     />
     <van-button
       class="photo-input__camera"
@@ -41,7 +43,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onBeforeUnmount, ref } from 'vue'
+import { showToast } from 'vant'
+import { usePhotoPicker } from '../../utils/photoPicker'
 import { preparePhoto } from '../../utils/compress'
 
 /** 选中的图片（已压缩）。compressing 表示正在本地压缩，父层可据此显示“处理中”。 */
@@ -59,27 +63,28 @@ const cameraInput = ref<HTMLInputElement | null>(null)
 const albumInput = ref<HTMLInputElement | null>(null)
 const compressing = ref(false)
 
+let mounted = true
+onBeforeUnmount(() => { mounted = false })
+const picker = usePhotoPicker(onPicked)
+
 function triggerCamera() {
-  cameraInput.value?.click()
+  if (!props.disabled && !compressing.value) picker.open(cameraInput.value)
 }
 function triggerAlbum() {
-  albumInput.value?.click()
+  if (!props.disabled && !compressing.value) picker.open(albumInput.value)
 }
 
 defineExpose({ triggerCamera, triggerAlbum })
 
-async function onChange(ev: Event) {
-  const target = ev.target as HTMLInputElement
-  const raw = target.files?.[0]
-  // 清空 value，使同一张照片可再次选择（重试/连续拍摄）
-  target.value = ''
-  if (!raw) return
+async function onPicked(raw: File) {
+  if (compressing.value || props.disabled) return
+  if (!raw.size) { showToast('读到的是空照片，请从相册重新选择'); return }
   compressing.value = true
   emit('compressing', true)
   try {
     const file = props.highDefinition && /^(image\/jpeg|image\/png)$/.test(raw.type) && raw.size <= 12 * 1024 * 1024
       ? raw : await preparePhoto(raw, props.highDefinition)
-    emit('select', file)
+    if (mounted) emit('select', file)
   } finally {
     compressing.value = false
     emit('compressing', false)

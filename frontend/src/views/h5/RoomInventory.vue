@@ -50,14 +50,14 @@
       />
 
       <!-- 上传队列：识别中 / 失败卡片 -->
-      <div v-for="q in queue" :key="q.id" class="queue">
+      <div v-for="q in queue" :key="q.id" :id="`upload-${q.id}`" class="queue">
         <img :src="q.url" class="queue__thumb" alt="上传照片" />
         <div class="queue__body">
           <template v-if="q.state === 'recognizing'">
             <div class="queue__status">
               <van-loading size="16px" /> 识别中…
             </div>
-            <div class="queue__hint">照片已压缩并上传，正在识别编号</div>
+            <div class="queue__hint">照片已保留，请等待识别结果</div>
           </template>
           <template v-else>
             <div class="queue__status queue__status--fail">上传失败</div>
@@ -98,6 +98,11 @@
 
     <!-- 底部固定操作条 -->
     <div class="inv__bar">
+      <div v-if="labelPreparing || queue.length" class="inv__progress" role="status" aria-live="polite">
+        <span v-if="labelPreparing">已收到照片，正在处理…</span>
+        <button v-else-if="queue.some(q => q.state === 'failed')" type="button" @click="showFailedUpload">照片已保留 · 查看失败原因并重试</button>
+        <span v-else>已收到照片，正在上传识别…</span>
+      </div>
       <van-button class="inv__nocode" :disabled="readOnly || submitting" plain round icon="add-o" @click="openNoCode(false)">
         无码登记
       </van-button>
@@ -105,7 +110,7 @@
         ref="photoInputRef"
         @compressing="labelPreparing = $event"
         class="inv__photo"
-        :disabled="readOnly || submitting"
+        :disabled="readOnly || submitting || queue.some(q => q.state === 'recognizing')"
         @select="onPicked"
       />
     </div>
@@ -245,7 +250,7 @@ import type {
   UploadResult,
 } from '@/api/types'
 import { formatTime, localDate, photoUrl } from '@/utils/format'
-import { toLocalUrl } from '@/utils/compress'
+import { newPhotoRequestId, toLocalUrl } from '@/utils/compress'
 import type { NoCodePayload } from '@/components/h5/NoCodeForm.vue'
 import type { EditPayload } from '@/components/h5/EditRecord.vue'
 import PhotoInput from '@/components/h5/PhotoInput.vue'
@@ -335,7 +340,13 @@ function onPicked(file: File) {
   void runUpload(item)
 }
 
+function showFailedUpload() {
+  const failed = queue.value.find(item => item.state === 'failed')
+  if (failed) document.getElementById(`upload-${failed.id}`)?.scrollIntoView({ block: 'center' })
+}
+
 function retryQueue(q: QueueItem) {
+  if (q.state !== 'failed') return
   q.state = 'recognizing'
   q.err = ''
   q.retrying = true
@@ -375,6 +386,7 @@ async function handleUploadResult(res: UploadResult, lastFile: File) {
   const branch = res.branch
   if (branch === 'green') {
     resetOrange()
+    if (!res.duplicate && !res.cross_batch_warning) showToast('标签已识别，设备已登记')
     await loadRecords()
     handleDuplicate(res)
   } else if (branch === 'yellow' && res.record) {
@@ -449,7 +461,7 @@ const yellow = reactive({
 })
 
 async function onYellowSubmit(assetNo: string) {
-  if (!yellow.record) return
+  if (!yellow.record || yellow.submitting) return
   yellow.submitting = true
   try {
     const rec = await confirmYellowRecord(yellow.record.record_id, {
@@ -566,12 +578,7 @@ function openNoCode(fromOrange = false) {
   } else {
     noCode.prefillFile = null
   }
-  // getRandomValues also works on company LAN HTTP origins.
-  const bytes = crypto.getRandomValues(new Uint8Array(16))
-  bytes[6] = (bytes[6] & 15) | 64
-  bytes[8] = (bytes[8] & 63) | 128
-  const hex = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('')
-  noCode.requestId = `${hex.slice(0,8)}-${hex.slice(8,12)}-${hex.slice(12,16)}-${hex.slice(16,20)}-${hex.slice(20)}`
+  noCode.requestId = newPhotoRequestId()
   noCode.show = true
 }
 
@@ -824,7 +831,7 @@ onMounted(loadRecords)
 /* ---------------- 离开拦截（F-09 step5） ---------------- */
 function onBack() {
   if (deletingRecord.value !== null || hostBusy.value || labelPreparing.value || queue.value.some(q => q.state === 'recognizing')) {
-    showToast('照片正在保存，请稍候')
+    showToast('请等照片保存完成；上传失败时可重试或移除')
     return
   }
   const failed = queue.value.filter((q) => q.state === 'failed').length
@@ -1024,6 +1031,14 @@ function onPendingBack() {
     display: flex;
     align-items: center;
     gap: 10px;
+  }
+
+  &__progress {
+    position: absolute;
+    bottom: 100%; left: 0; right: 0;
+    text-align: center; padding: 8px;
+    background: #edf5ff; color: #184a78; font-size: 14px;
+    button { border: 0; background: transparent; color: inherit; font: inherit; text-decoration: underline; }
   }
 
   &__nocode {

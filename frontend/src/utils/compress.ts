@@ -12,36 +12,45 @@ export function compressImage(file: File | Blob): Promise<File> {
 }
 
 export function preparePhoto(file: File | Blob, highDefinition = false): Promise<File> {
+  const original = file instanceof File ? file : new File([file], 'photo.jpg', { type: file.type })
   return new Promise((resolve) => {
-    // 非图片（理论上不会发生）直接返回
-    if (file instanceof File && file.type && !file.type.startsWith('image/')) {
-      resolve(file)
-      return
+    let compressor: Compressor | undefined
+    let done = false
+    function finish(result: File) {
+      if (done) return
+      done = true
+      window.clearTimeout(timer)
+      resolve(result)
     }
-    // eslint-disable-next-line no-new
-    new Compressor(file, {
-      quality: highDefinition ? 0.93 : 0.8,
-      maxWidth: highDefinition ? 4096 : 1600,
-      maxHeight: highDefinition ? 4096 : undefined,
-      mimeType: 'image/jpeg',
-      // 兜底：压缩异常时退回原图，避免白屏/卡死
-      error: () => {
-        const fallback =
-          file instanceof File
-            ? file
-            : new File([file], 'photo.jpg', { type: file.type || 'image/jpeg' })
-        resolve(fallback)
-      },
-      success: (result: File) => {
-        // compressor 成功回调返回的是处理后的 jpeg File
-        const out = new File([result], 'tag.jpg', { type: 'image/jpeg' })
-        resolve(out)
-      },
-    })
+    const timer = window.setTimeout(() => {
+      finish(original)
+      compressor?.abort()
+    }, 8000)
+    try {
+      compressor = new Compressor(file, {
+        quality: highDefinition ? 0.93 : 0.8,
+        maxWidth: highDefinition ? 4096 : 1600,
+        maxHeight: highDefinition ? 4096 : undefined,
+        mimeType: 'image/jpeg',
+        error: () => finish(original),
+        success: result => finish(result.size ? result : original),
+      })
+    } catch {
+      finish(original)
+    }
   })
 }
 
 /** 读取文件为本地预览 URL（blob:），用于识别中/失败卡片展示 */
 export function toLocalUrl(file: File | Blob): string {
   return URL.createObjectURL(file)
+}
+
+export function newPhotoRequestId(): string {
+  // getRandomValues also works on company LAN HTTP origins.
+  const bytes = crypto.getRandomValues(new Uint8Array(16))
+  bytes[6] = (bytes[6] & 15) | 64
+  bytes[8] = (bytes[8] & 63) | 128
+  const hex = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('')
+  return `${hex.slice(0,8)}-${hex.slice(8,12)}-${hex.slice(12,16)}-${hex.slice(16,20)}-${hex.slice(20)}`
 }

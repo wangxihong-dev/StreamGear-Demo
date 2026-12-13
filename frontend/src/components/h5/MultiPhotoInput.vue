@@ -16,7 +16,7 @@
     <div
       v-if="!disabled && !preparing && files.length < max"
       class="multi-photo__add"
-      @click="cameraInput?.click()"
+      @click="picker.open(cameraInput)"
     >
       <span class="multi-photo__plus">📷</span>
       <span class="multi-photo__tip">拍照</span>
@@ -24,11 +24,13 @@
     <div
       v-if="!disabled && !preparing && files.length < max"
       class="multi-photo__add multi-photo__add--album"
-      @click="albumInput?.click()"
+      @click="picker.open(albumInput)"
     >
       <span class="multi-photo__plus">🖼️</span>
       <span class="multi-photo__tip">相册</span>
     </div>
+
+    <van-loading v-if="preparing" size="16px" role="status">正在处理照片…</van-loading>
 
     <input
       ref="cameraInput"
@@ -36,21 +38,24 @@
       type="file"
       accept="image/*"
       capture="environment"
-      @change="onChange($event)"
+      @input="picker.picked"
+      @change="picker.picked"
     />
     <input
       ref="albumInput"
       class="multi-photo__file"
       type="file"
       accept="image/*"
-      @change="onChange($event)"
+      @input="picker.picked"
+      @change="picker.picked"
     />
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
-import { showImagePreview } from 'vant'
+import { showImagePreview, showToast } from 'vant'
+import { usePhotoPicker } from '../../utils/photoPicker'
 import { compressImage, toLocalUrl } from '../../utils/compress'
 
 const props = withDefaults(
@@ -64,6 +69,7 @@ const props = withDefaults(
 
 const emit = defineEmits<{
   (e: 'update:modelValue', files: Array<File | Blob>): void
+  (e: 'preparing', busy: boolean): void
 }>()
 
 const cameraInput = ref<HTMLInputElement | null>(null)
@@ -71,6 +77,7 @@ const albumInput = ref<HTMLInputElement | null>(null)
 const files = computed(() => props.modelValue)
 const previews = ref<Array<{ url: string }>>([])
 let revision = 0
+let mounted = true
 const preparing = ref(false)
 function releasePreviews() {
   for (const item of previews.value) URL.revokeObjectURL(item.url)
@@ -80,20 +87,21 @@ watch(files, (value) => {
   releasePreviews()
   previews.value = value.map(file => ({ url: toLocalUrl(file) }))
 }, { immediate: true, flush: 'sync' })
-onBeforeUnmount(() => { revision++; releasePreviews() })
+onBeforeUnmount(() => { mounted = false; revision++; releasePreviews(); emit('preparing', false) })
 
-async function onChange(ev: Event) {
-  const target = ev.target as HTMLInputElement
-  const raw = target.files?.[0]
-  target.value = ''
-  if (!raw || preparing.value || props.disabled || files.value.length >= props.max) return
+const picker = usePhotoPicker(onPicked)
+async function onPicked(raw: File) {
+  if (preparing.value || props.disabled || files.value.length >= props.max) return
+  if (!raw.size) { showToast('读到的是空照片，请从相册重新选择'); return }
   const current = revision
   preparing.value = true
+  emit('preparing', true)
   try {
     const compressed = await compressImage(raw)
     if (current === revision && !props.disabled) emit('update:modelValue', [...files.value, compressed])
   } finally {
     preparing.value = false
+    if (mounted) emit('preparing', false)
   }
 }
 

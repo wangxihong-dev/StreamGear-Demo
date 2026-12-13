@@ -16,8 +16,8 @@
 
       <!-- 放大标签照片，可点击查看大图 -->
       <img
-        v-if="photoUrl"
-        :src="photoUrl"
+        v-if="photo"
+        :src="photoUrl(photo)"
         class="yellow__photo"
         alt="标签照片"
         @click="previewPhoto"
@@ -57,7 +57,7 @@
 
 <script setup lang="ts">
 import { ref, watch } from 'vue'
-import { showImagePreview } from 'vant'
+import { showImagePreview, showToast } from 'vant'
 import { photoUrl } from '../../utils/format'
 
 const props = defineProps<{
@@ -98,7 +98,7 @@ function previewPhoto() {
 
 function onSubmit() {
   const v = assetNo.value.trim()
-  if (!v) return
+  if (!v) { showToast('请先填写资产编号'); return }
   emit('submit', v)
 }
 </script>

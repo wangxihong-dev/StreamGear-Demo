@@ -2,9 +2,13 @@
 """主机专用照片：完整性校验、独立落库与存储；不生成资产编码。"""
 from __future__ import annotations
 
+import hashlib
 import logging
+from uuid import UUID
 from datetime import date, datetime
 
+from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.response import BusinessError, forbidden, not_found, status_not_allowed
@@ -39,6 +43,7 @@ def upload_host_photo(
     data: bytes,
     filename: str | None,
     content_type: str | None,
+    request_id: UUID | None = None,
 ) -> dict:
     batch = batch_service.resolve_batch_for_upload(db, photographer_role, batch_id)
     room = room_repo.get_by_id(db, room_id)
@@ -48,6 +53,13 @@ def upload_host_photo(
         db, batch, room, photographer_role, photographer_name
     )
     storage_service.validate_image_upload(len(data), filename, content_type)
+    key = None
+    if request_id:
+        key = hashlib.sha256(f"{batch.batch_id}:{room_id}:{photographer_role}:{photographer_name}:{request_id}".encode()).hexdigest()
+        find_existing = select(HostPhoto).where(HostPhoto.submission_key == key)
+        existing = db.scalar(find_existing)
+        if existing is not None:
+            return photo_to_dict(existing)
     temp_path = None
     try:
         try:
@@ -59,11 +71,20 @@ def upload_host_photo(
             room_id=room.room_id,
             photographer_role=photographer_role,
             photographer_name=photographer_name,
+            submission_key=key,
             photo_path="",
             thumb_path=None,
             shot_at=datetime.now(),
         )
-        host_photo_repo.add(db, photo)
+        try:
+            host_photo_repo.add(db, photo)
+        except IntegrityError:
+            db.rollback()
+            if key:
+                existing = db.scalar(find_existing)
+                if existing is not None:
+                    return photo_to_dict(existing)
+            raise
         rel = (
             f"hosts/{batch.batch_date.strftime('%Y%m%d')}/{room.room_id}/"
             f"{photo.host_photo_id}_{file_uuid}.jpg"

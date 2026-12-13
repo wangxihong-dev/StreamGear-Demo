@@ -3,6 +3,7 @@ import { del, upload } from './http'
 import type { HostPhoto, PhotographerRole } from './types'
 
 export function uploadHostPhoto(params: {
+  request_id?: string
   file: File | Blob
   room_id: number
   photographer_role: PhotographerRole
@@ -10,6 +11,7 @@ export function uploadHostPhoto(params: {
   batch_id?: number
 }): Promise<HostPhoto> {
   const form = new FormData()
+  if (params.request_id) form.append('request_id', params.request_id)
   form.append('file', params.file, 'host.jpg')
   form.append('room_id', String(params.room_id))
   form.append('photographer_role', params.photographer_role)

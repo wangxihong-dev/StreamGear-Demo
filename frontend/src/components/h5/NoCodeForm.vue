@@ -17,7 +17,7 @@
       <div class="nocode__body">
         <!-- 设备照片（必填 1 张） -->
         <div class="nocode__label">设备照片 <b class="req">*</b></div>
-        <MultiPhotoInput v-if="show" :disabled="submitting" v-model="deviceFiles" :max="1" />
+        <MultiPhotoInput v-if="show" :disabled="submitting" @preparing="devicePreparing = $event" v-model="deviceFiles" :max="1" />
 
         <!-- 资产类型（必填） -->
         <div class="nocode__label">资产类型 <b class="req">*</b></div>
@@ -70,7 +70,7 @@
             class="nocode__cell"
           />
           <div class="nocode__label">损坏部位照片 <b class="req">*</b>（至少 1 张）</div>
-          <MultiPhotoInput v-if="show" :disabled="submitting" v-model="damageFiles" :max="6" />
+          <MultiPhotoInput v-if="show" :disabled="submitting" @preparing="damagePreparing = $event" v-model="damageFiles" :max="6" />
         </div>
       </div>
 
@@ -118,6 +118,8 @@ const emit = defineEmits<{
   (e: 'save', payload: NoCodePayload): void
 }>()
 
+const devicePreparing = ref(false)
+const damagePreparing = ref(false)
 const deviceFiles = ref<Array<File | Blob>>([])
 const damageFiles = ref<Array<File | Blob>>([])
 const assetType = ref('')
@@ -189,7 +191,7 @@ const baseOk = computed(
     assetName.value.trim().length > 0,
 )
 
-const canSave = computed(() => baseOk.value && damageOk.value)
+const canSave = computed(() => !devicePreparing.value && !damagePreparing.value && baseOk.value && damageOk.value)
 
 const missingHint = computed(() => {
   if (deviceFiles.value.length < 1) return '请拍摄 1 张设备照片'

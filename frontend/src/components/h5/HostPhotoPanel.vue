@@ -8,11 +8,17 @@
       high-definition
       camera-label="拍主机"
       album-label="选择主机照片"
-      :disabled="disabled || busy"
+      :disabled="disabled || busy || !!pending"
+      @compressing="onPreparing"
       @select="onPicked"
     />
     <div v-if="uploading" class="host-photo__status">
       <van-loading size="16px" /> 正在保存主机照片…
+    </div>
+    <div v-if="pending && !uploading" class="host-photo__retry" role="status">
+      <p>{{ errorMessage }}。照片已保留。</p>
+      <van-button size="small" type="primary" :disabled="disabled" @click="savePending">重试这张照片</van-button>
+      <van-button size="small" @click="discardPending">移除</van-button>
     </div>
     <div v-if="items.length" class="host-photo__grid">
       <div v-for="item in items" :key="item.host_photo_id" class="host-photo__tile">
@@ -34,12 +40,13 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, shallowRef } from 'vue'
 import { showImagePreview, showToast } from 'vant'
 import { deleteHostPhoto, uploadHostPhoto } from '@/api/hostPhotos'
 import { ApiError } from '@/api/http'
 import type { HostPhoto, PhotographerRole } from '@/api/types'
 import { localDate, photoUrl } from '@/utils/format'
+import { newPhotoRequestId } from '@/utils/compress'
 import PhotoInput from '@/components/h5/PhotoInput.vue'
 
 const props = defineProps<{
@@ -63,7 +70,7 @@ const selected = ref<HostPhoto | null>(null)
 const items = computed(() => [...(props.saved ?? [])].reverse())
 
 function canDelete(item: HostPhoto) {
-  return !props.disabled && item.photographer_name === props.photographerName && item.shot_at.slice(0, 10) === localDate()
+  return !props.disabled && !pending.value && !preparing.value && item.photographer_name === props.photographerName && item.shot_at.slice(0, 10) === localDate()
 }
 
 async function removeSelected() {
@@ -85,25 +92,44 @@ async function removeSelected() {
   }
 }
 
-async function onPicked(file: File) {
+const pending = shallowRef<{ file: File; requestId: string } | null>(null)
+const preparing = ref(false)
+const errorMessage = ref('')
+function onPreparing(value: boolean) {
+  preparing.value = value
+  emit('busy', value || busy.value || !!pending.value)
+}
+function discardPending() {
+  pending.value = null
+  emit('busy', false)
+}
+function onPicked(file: File) {
+  pending.value = { file, requestId: newPhotoRequestId() }
+  void savePending()
+}
+async function savePending() {
+  if (!pending.value) return
+  const { file, requestId } = pending.value
   if (busy.value || props.disabled) return
   uploading.value = true
   emit('busy', true)
   try {
     const item = await uploadHostPhoto({
       file,
+      request_id: requestId,
       room_id: props.roomId,
       batch_id: props.batchId,
       photographer_role: props.photographerRole,
       photographer_name: props.photographerName,
     })
+    pending.value = null
     emit('uploaded', item)
     showToast('主机照片已保存')
   } catch (e) {
-    showToast(e instanceof ApiError ? e.message : '主机照片上传失败，请重试')
+    errorMessage.value = e instanceof ApiError ? e.message : '主机照片上传失败'
   } finally {
     uploading.value = false
-    emit('busy', false)
+    emit('busy', preparing.value || !!pending.value)
   }
 }
 

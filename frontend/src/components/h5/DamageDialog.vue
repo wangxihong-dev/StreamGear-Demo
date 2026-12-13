@@ -21,7 +21,7 @@
           class="dmg__field"
         />
         <div class="dmg__label">损坏部位照片 <b class="req">*</b>（至少 1 张）</div>
-        <MultiPhotoInput v-model="files" :max="6" />
+        <MultiPhotoInput v-if="show" :disabled="submitting" @preparing="preparing = $event" v-model="files" :max="6" />
         <div class="dmg__bar">
           <van-button block round @click="emit('update:show', false)">取消</van-button>
           <van-button
@@ -81,7 +81,8 @@ watch(
   },
 )
 
-const canSave = computed(() => desc.value.trim().length > 0 && files.value.length >= 1)
+const preparing = ref(false)
+const canSave = computed(() => !preparing.value && desc.value.trim().length > 0 && files.value.length >= 1)
 
 function onSave() {
   if (!canSave.value) return

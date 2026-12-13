@@ -100,3 +100,24 @@ def test_delete_mistakes_after_submission(client, db):
     assert len(sheet._images) == 2
     assert [r['asset_name'] for r in data['items']] == ['保留设备']
     assert sum(row[3] == '无码' for row in sheet.values) == 1
+
+
+def test_host_retry_saves_one_photo_per_capture(client, db):
+    batch = make_full_zone_batch(db)
+    room = db.query(Room).order_by(Room.room_id).first()
+    claim(db, batch.batch_id, [room.room_id], '小陈')
+    fields = dict(batch_id=batch.batch_id, room_id=room.room_id, photographer_role='tech', photographer_name='小陈')
+    data = io.BytesIO()
+    Image.new('RGB', (640, 480), 'grey').save(data, 'JPEG')
+    files = {'file': ('camera.jpg', data.getvalue(), 'image/jpeg')}
+    def upload(token):
+        result = client.post(f'{PREFIX}/host-photos/upload', data={**fields, 'request_id': token}, files=files).json()
+        assert result['code'] == 0, result
+        return result['data']['host_photo_id']
+    token = str(uuid4())
+    with ThreadPoolExecutor(2) as pool:
+        first, retry = pool.map(upload, [token, token])
+    assert first == retry
+    assert upload(str(uuid4())) != first
+    results = client.get(f'{PREFIX}/rooms/{room.room_id}/records', params={'batch_id':batch.batch_id}).json()['data']
+    assert len(results['host_photos']) == 2
