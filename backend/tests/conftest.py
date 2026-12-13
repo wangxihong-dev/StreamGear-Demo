@@ -17,6 +17,11 @@ os.environ.setdefault(
     "DATABASE_URL",
     "mysql+pymysql://root:@127.0.0.1:3306/streamgear_test?charset=utf8mb4",
 )
+from sqlalchemy.engine import make_url
+
+_test_db = make_url(os.environ["DATABASE_URL"])
+if _test_db.database != "streamgear_test":
+    raise RuntimeError("The backend test suite needs a dedicated database named streamgear_test.")
 os.environ["UPLOAD_DIR"] = str(_TEST_UPLOAD_DIR)
 os.environ["APP_ENV"] = "dev"
 # 测试口令固定为默认值，避免开发机 .env 改了 ADMIN_PASSWORD 导致鉴权用例不稳定
