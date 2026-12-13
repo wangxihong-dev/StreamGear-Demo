@@ -144,3 +144,7 @@ flowchart TD
 | 提交房间、保存照片与生成表格 | [房间提交](backend/app/services/submit_service.py) · [主机照片服务](backend/app/services/host_photo_service.py) · [Excel 排版与嵌图](backend/app/services/export_service.py) |
 | 安装与维护 | [Docker 配置](deploy/docker-compose.yml) · [贡献指南](CONTRIBUTING.md) · [版本记录](CHANGELOG.md) · [第三方组件与模型](THIRD_PARTY.md) |
 | 作品演示与技术交接 | [技术方案 Word](portfolio/技术方案.docx) · [演示文稿](portfolio/方案演示.pptx) · [开发资料目录](docs/public-edition.md) · [完整文件用途索引](docs/file-guide.md) |
+
+## 许可证
+
+本仓库按 [MIT 许可证](LICENSE) 发布。第三方组件与模型各自适用其原有许可，见[第三方组件与模型](THIRD_PARTY.md)。

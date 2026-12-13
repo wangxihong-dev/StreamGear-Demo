@@ -7,3 +7,7 @@ StreamGear is a self-hosted inventory app for livestream equipment. Operators ph
 3. Start a batch, claim a demo room and try a [synthetic barcode](samples/demo-label-01.jpg). Submit the room to download its workbook.
 
 [Illustrated walkthrough](README.md) · [Example workbook](docs/examples/演示库房_盘点表.xlsx) · [Verification](qa/verification.md) · [Architecture](portfolio/architecture.svg)
+
+## License
+
+Released under the [MIT License](LICENSE). Third-party components and models keep their own licenses, see [third-party notices](THIRD_PARTY.md).
